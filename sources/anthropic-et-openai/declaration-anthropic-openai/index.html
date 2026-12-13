@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deux laboratoires d’IA signalent des faiblesses cryptographiques</title>
+  <title>Anthropic et OpenAI précisent l’alerte du 2 décembre</title>
   <meta name="description" content="La déclaration ne nomme aucune courbe. Les consignes de la NSA écartent P‑256 et Ed25519 sans les citer.">
   <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
   <link rel="canonical" href="../../../notes/declaration-anthropic-openai/">
@@ -28,9 +28,11 @@
       <li><a href="../../../notes/declaration-anthropic-openai/">Toutes</a></li>
       <li><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/" aria-current="true" focusgroupstart>Anthropic et OpenAI</a></li>
       <li><a href="../../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../../sources/cisa/avis-cryptographie/">CISA</a></li>
       <li><a href="../../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
       <li><a href="../../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
       <li><a href="../../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../../sources/google-et-kth/secp256k1-temps-quantique/">Google et KTH</a></li>
       <li><a href="../../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
       <li><a href="../../../sources/nist/nist-calendrier/">NIST</a></li>
       <li><a href="../../../sources/openssh/openssh-p384/">OpenSSH</a></li>
@@ -41,7 +43,7 @@
     <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
     <!-- focusgroup … block : ↑ et ↓ parcourent les notes, Tab passe directement à la suite. -->
     <ol focusgroup="toolbar block">
-      <li style="--item: i-declaration-anthropic-openai"><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/" aria-current="page" focusgroupstart><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
+      <li style="--item: i-declaration-anthropic-openai"><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/" aria-current="page" focusgroupstart><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Anthropic et OpenAI précisent l’alerte du 2 décembre</span></a></li>
     </ol>
   </nav>
   <details class="clavier">
@@ -63,12 +65,12 @@
   <article>
     <header class="note-head">
       <p class="meta"><time datetime="2026-12-05">5 déc.</time> · Anthropic et OpenAI</p>
-      <h1 style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</h1>
+      <h1 style="--vt: t-declaration-anthropic-openai">Anthropic et OpenAI précisent l’alerte du 2 décembre</h1>
     </header>
     <div class="note-body">
 <!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
 
-<p class="tldr">En testant des modèles non publiés, des chercheurs des deux laboratoires ont <a class="ext" href="https://www.anthropic.com/news/joint-statement-cryptography#:~:text=found%20weaknesses%20in%20some%20of%20the%20cryptography%20that%20protects%20the%20internet">trouvé séparément des faiblesses</a> dans une partie de la cryptographie qui protège Internet.</p>
+<p class="tldr">Trois jours après <a class="int" href="../../../notes/avis-cryptographie/">l’alerte des agences américaines</a>, Anthropic et OpenAI expliquent l’origine du signalement. En testant des modèles non publiés, des chercheurs des deux laboratoires ont <a class="ext" href="https://www.anthropic.com/news/joint-statement-cryptography#:~:text=found%20weaknesses%20in%20some%20of%20the%20cryptography%20that%20protects%20the%20internet">trouvé séparément des faiblesses</a> dans une partie de la cryptographie qui protège Internet.</p>
 
 <h2>Ce que dit la déclaration</h2>
 <ul>
