@@ -19,14 +19,16 @@
 </header>
 <!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
 <main id="contenu" tabindex="-1">
+  <!-- Un div, pas un aside : il ne sert qu’à la mise en page. Les deux nav ont chacune leur nom pour les lecteurs d’écran. -->
   <div class="menu">
   <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
   <nav class="filtres" aria-label="Filtrer par source">
-    <ul>
+    <!-- focusgroup : un seul arrêt de Tab pour tout le groupe, puis ← et →. focusgroupstart choisit l’élément d’arrivée. -->
+    <ul focusgroup="toolbar wrap">
       <li><a href="../../">Toutes</a></li>
       <li><a href="../../sources/anthropic-et-openai/">Anthropic et OpenAI</a></li>
       <li><a href="../../sources/chrome-security/">Chrome Security</a></li>
-      <li><a href="../../sources/cloudflare/" aria-current="true">Cloudflare</a></li>
+      <li><a href="../../sources/cloudflare/" aria-current="true" focusgroupstart>Cloudflare</a></li>
       <li><a href="../../sources/delving-bitcoin/">Delving Bitcoin</a></li>
       <li><a href="../../sources/ethereum-foundation/">Ethereum Foundation</a></li>
       <li><a href="../../sources/lets-encrypt/">Let’s Encrypt</a></li>
@@ -37,10 +39,21 @@
   <nav class="toc" aria-labelledby="toc-titre">
     <h2 id="toc-titre">Notes · Cloudflare</h2>
     <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
-    <ol>
+    <!-- focusgroup … block : ↑ et ↓ parcourent les notes, Tab passe directement à la suite. -->
+    <ol focusgroup="toolbar block">
       <li style="--item: i-cloudflare-2027"><a href="../../sources/cloudflare/cloudflare-2027/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-cloudflare-2027">Cloudflare avance sa migration complète de 2029 à 2027</span></a></li>
     </ol>
   </nav>
+  <details class="clavier">
+    <summary>Navigation au clavier</summary>
+    <dl>
+      <div><dt><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd></dt><dd>Passer d’un groupe à l’autre</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Changer de filtre</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Parcourir la liste des notes</dd></div>
+      <div><dt><kbd>Entrée</kbd></dt><dd>Ouvrir un lien</dd></div>
+    </dl>
+    <p>Les flèches dans les filtres et la liste demandent Chrome ou Edge 150 ou plus récent. Ailleurs, <kbd>Tab</kbd> parcourt chaque lien.</p>
+  </details>
   </div>
 </main>
 </div>

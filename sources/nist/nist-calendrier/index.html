@@ -19,10 +19,12 @@
   <p class="eyebrow">Veille · Décembre 2026</p>
   <p class="site-title"><a href="../../../sources/nist/">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
 </header>
-<div class="menu">
+<!-- Un div, pas un aside : il ne sert qu’à la mise en page. Les deux nav ont chacune leur nom pour les lecteurs d’écran. -->
+  <div class="menu">
   <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
   <nav class="filtres" aria-label="Filtrer par source">
-    <ul>
+    <!-- focusgroup : un seul arrêt de Tab pour tout le groupe, puis ← et →. focusgroupstart choisit l’élément d’arrivée. -->
+    <ul focusgroup="toolbar wrap">
       <li><a href="../../../notes/nist-calendrier/">Toutes</a></li>
       <li><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
       <li><a href="../../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
@@ -30,17 +32,30 @@
       <li><a href="../../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
       <li><a href="../../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
       <li><a href="../../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
-      <li><a href="../../../sources/nist/nist-calendrier/" aria-current="true">NIST</a></li>
+      <li><a href="../../../sources/nist/nist-calendrier/" aria-current="true" focusgroupstart>NIST</a></li>
       <li><a href="../../../sources/openssh/openssh-p384/">OpenSSH</a></li>
     </ul>
   </nav>
   <nav class="toc" aria-labelledby="toc-titre">
     <h2 id="toc-titre">Notes · NIST</h2>
     <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
-    <ol>
-      <li style="--item: i-nist-calendrier"><a href="../../../sources/nist/nist-calendrier/" aria-current="page"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-nist-calendrier">Le NIST annonce un calendrier de retrait plus agressif</span></a></li>
+    <!-- focusgroup … block : ↑ et ↓ parcourent les notes, Tab passe directement à la suite. -->
+    <ol focusgroup="toolbar block">
+      <li style="--item: i-nist-calendrier"><a href="../../../sources/nist/nist-calendrier/" aria-current="page" focusgroupstart><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-nist-calendrier">Le NIST annonce un calendrier de retrait plus agressif</span></a></li>
     </ol>
   </nav>
+  <details class="clavier">
+    <summary>Navigation au clavier</summary>
+    <dl>
+      <div><dt><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd></dt><dd>Passer d’un groupe à l’autre</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Changer de filtre, ou de note voisine en bas de page</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Parcourir la liste des notes</dd></div>
+      <div><dt><kbd>Entrée</kbd></dt><dd>Ouvrir un lien ou une définition</dd></div>
+      <div><dt><kbd>Échap</kbd></dt><dd>Fermer une définition</dd></div>
+      <div><dt>Flèches dans un schéma</dt><dd>Changer le choix coché</dd></div>
+    </dl>
+    <p>Les flèches dans les filtres, la liste et le bas de page demandent Chrome ou Edge 150 ou plus récent. Ailleurs, <kbd>Tab</kbd> parcourt chaque lien.</p>
+  </details>
   </div>
 <!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
 <main id="note" tabindex="-1">
@@ -97,8 +112,8 @@
 </div>
     </div>
   </article>
-  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
-  <nav class="pager" aria-label="Notes voisines">
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. focusgroup : ← et → passent d’un lien à l’autre. -->
+  <nav class="pager" aria-label="Notes voisines" focusgroup="toolbar">
     <span></span>
   </nav>
 </main>
