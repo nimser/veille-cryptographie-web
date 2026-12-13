@@ -19,11 +19,13 @@
 </header>
 <!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
 <main id="contenu" tabindex="-1">
+  <!-- Un div, pas un aside : il ne sert qu’à la mise en page. Les deux nav ont chacune leur nom pour les lecteurs d’écran. -->
   <div class="menu">
   <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
   <nav class="filtres" aria-label="Filtrer par source">
-    <ul>
-      <li><a href="./" aria-current="true">Toutes</a></li>
+    <!-- focusgroup : un seul arrêt de Tab pour tout le groupe, puis ← et →. focusgroupstart choisit l’élément d’arrivée. -->
+    <ul focusgroup="toolbar wrap">
+      <li><a href="./" aria-current="true" focusgroupstart>Toutes</a></li>
       <li><a href="sources/anthropic-et-openai/">Anthropic et OpenAI</a></li>
       <li><a href="sources/chrome-security/">Chrome Security</a></li>
       <li><a href="sources/cloudflare/">Cloudflare</a></li>
@@ -37,7 +39,8 @@
   <nav class="toc" aria-labelledby="toc-titre">
     <h2 id="toc-titre">Notes</h2>
     <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
-    <ol>
+    <!-- focusgroup … block : ↑ et ↓ parcourent les notes, Tab passe directement à la suite. -->
+    <ol focusgroup="toolbar block">
       <li style="--item: i-bitcoin-shrincs-p521"><a href="notes/bitcoin-shrincs-p521/"><time datetime="2026-12-07">7 déc.</time> <span class="toc-title" style="--vt: t-bitcoin-shrincs-p521">Bitcoin : un type de sortie avec SHRINCS et P‑521</span></a></li>
       <li style="--item: i-bn254"><a href="notes/bn254/"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
       <li style="--item: i-declaration-anthropic-openai"><a href="notes/declaration-anthropic-openai/"><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
@@ -49,6 +52,16 @@
       <li style="--item: i-pqai-keccak"><a href="notes/pqai-keccak/"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
     </ol>
   </nav>
+  <details class="clavier">
+    <summary>Navigation au clavier</summary>
+    <dl>
+      <div><dt><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd></dt><dd>Passer d’un groupe à l’autre</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Changer de filtre</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Parcourir la liste des notes</dd></div>
+      <div><dt><kbd>Entrée</kbd></dt><dd>Ouvrir un lien</dd></div>
+    </dl>
+    <p>Les flèches dans les filtres et la liste demandent Chrome ou Edge 150 ou plus récent. Ailleurs, <kbd>Tab</kbd> parcourt chaque lien.</p>
+  </details>
   </div>
 </main>
 </div>
