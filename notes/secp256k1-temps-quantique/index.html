@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bitcoin : que mesurent les 21 secondes de l’étude quantique ?</title>
-  <meta name="description" content="L’estimation porte sur une clé publique donnée, une fois les machines préparées. Ce n’est pas le chronométrage d’une attaque.">
+  <meta name="description" content="Le calcul commence avant même de connaître la clé publique. Les 21 secondes ne comptent que la phase qui dépend de cette clé.">
   <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
   <link rel="stylesheet" href="../../base.css">
   <link rel="stylesheet" href="../../style.css">
@@ -76,14 +76,14 @@
       <h1 style="--vt: t-secp256k1-temps-quantique">Bitcoin : que mesurent les 21 secondes de l’étude quantique ?</h1>
     </header>
     <div class="note-body">
-<p class="tldr">Des chercheurs estiment le temps nécessaire à des ordinateurs quantiques pour retrouver une clé privée sur secp256k1. Leur <a class="ext" href="https://arxiv.org/abs/2612.13694">prépublication</a> décrit des machines hypothétiques : les 21 secondes sont un résultat du modèle, pas le temps mesuré sur une clé Bitcoin.</p>
+<p class="tldr">Des chercheurs de Google Quantum AI et de KTH <a class="ext" href="https://arxiv.org/abs/2612.13694">estiment le temps nécessaire pour retrouver une clé privée sur secp256k1</a>. Ils modélisent des ordinateurs quantiques supraconducteurs. Ils n’ont pas mesuré ce temps sur des machines en fonctionnement.</p>
 <h2>Quand démarre le chronomètre ?</h2>
 <ol><li><strong>Avant de connaître la clé.</strong> Une flotte de machines prépare un état quantique à partir des paramètres publics de la courbe. Cette préparation peut servir à plusieurs clés successives.</li>
-<li><strong>Une fois la clé publique connue.</strong> Les machines se partagent la partie du calcul de Shor qui dépend de cette clé. C’est cette phase du <button type="button" class="ctx" popovertarget="ctx-ecdlp">logarithme discret</button> que les auteurs estiment à environ 21 secondes sur l’architecture supraconductrice étudiée.</li></ol>
+<li><strong>Une fois la clé publique connue.</strong> Les machines se partagent la partie du calcul de Shor qui dépend de cette clé. Selon les auteurs, cette phase du calcul du <button type="button" class="ctx" popovertarget="ctx-ecdlp">logarithme discret</button> prendrait environ 21 secondes.</li></ol>
 <p>Deux configurations donnent cette estimation : jusqu’à 13 machines reliées par un réseau quantique, ou jusqu’à 37 reliées par un réseau classique. Dans le second cas, ce sont les <em>liaisons</em> qui sont classiques. Les 37 machines restent des ordinateurs quantiques.</p>
 <h2>Pourquoi comparer cette durée à celle d’un bloc ?</h2>
-<p>Pour certaines sorties Bitcoin, la clé publique n’apparaît que lorsque son propriétaire diffuse une transaction. Avant que celle-ci soit confirmée, une autre transaction pourrait tenter de dépenser les mêmes fonds. La fenêtre pertinente est alors le délai entre diffusion et confirmation, pas l’âge du portefeuille.</p>
-<p>Deux sujets à distinguer : <a class="int" href="../../notes/avis-cryptographie/">l’alerte du 2 décembre</a> portait sur des découvertes non détaillées. Ce papier chiffre les ressources d’un algorithme quantique connu. Pour la conception d’une sortie qui ne dépende plus uniquement d’une signature sur courbe, voir <a class="int" href="../../notes/bitcoin-shrincs-p521/">la proposition SHRINCS et P‑521</a>.</p>
+<p>Pour certaines sorties Bitcoin, la clé publique n’apparaît que lorsque son propriétaire diffuse une transaction. Avant que celle-ci soit confirmée, une autre transaction pourrait tenter de dépenser les mêmes fonds. C’est donc au délai entre la diffusion et la confirmation de la transaction qu’il faut comparer les 21 secondes.</p>
+<p><a class="int" href="../../notes/avis-cryptographie/">Les agences américaines n’ont pas décrit les méthodes en cause le 2 décembre</a>. Les chercheurs de Google et de KTH étudient, eux, un algorithme quantique connu : celui de Shor. Pour la conception d’une sortie qui ne dépende plus uniquement d’une signature sur courbe, voir <a class="int" href="../../notes/bitcoin-shrincs-p521/">la proposition SHRINCS et P‑521</a>.</p>
 <p class="origin">Source principale : <a class="ext" href="https://arxiv.org/abs/2612.13694">Prépublication de Google Quantum AI et de KTH</a></p>
 <!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
 <div id="ctx-ecdlp" popover role="group" aria-labelledby="ctx-ecdlp-t">
