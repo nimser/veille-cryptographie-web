@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google et KTH · Courbes elliptiques : découvertes et migrations</title>
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="accueil">
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#contenu">Aller aux notes</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <h1 class="site-title">Courbes elliptiques : <span>découvertes et migrations</span></h1>
+  <p class="lead">Anthropic et OpenAI signalent des faiblesses cryptographiques sans les détailler. Chrome fixe une échéance pour les autorités P‑256, OpenSSH change sa clé par défaut et Ethereum déclare BN254 non sûre. Cloudflare, Let’s Encrypt et le NIST accélèrent le passage au post-quantique.</p>
+</header>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="contenu" tabindex="-1">
+  <!-- Un div, pas un aside : il ne sert qu’à la mise en page. Les deux nav ont chacune leur nom pour les lecteurs d’écran. -->
+  <div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <!-- focusgroup : un seul arrêt de Tab pour tout le groupe, puis ← et →. focusgroupstart choisit l’élément d’arrivée. -->
+    <ul focusgroup="toolbar wrap">
+      <li><a href="../../">Toutes</a></li>
+      <li><a href="../../sources/anthropic-et-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../sources/chrome-security/">Chrome Security</a></li>
+      <li><a href="../../sources/cisa/">CISA</a></li>
+      <li><a href="../../sources/cloudflare/">Cloudflare</a></li>
+      <li><a href="../../sources/delving-bitcoin/">Delving Bitcoin</a></li>
+      <li><a href="../../sources/ethereum-foundation/">Ethereum Foundation</a></li>
+      <li><a href="../../sources/google-et-kth/" aria-current="true" focusgroupstart>Google et KTH</a></li>
+      <li><a href="../../sources/lets-encrypt/">Let’s Encrypt</a></li>
+      <li><a href="../../sources/nist/">NIST</a></li>
+      <li><a href="../../sources/openssh/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes · Google et KTH</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <!-- focusgroup … block : ↑ et ↓ parcourent les notes, Tab passe directement à la suite. -->
+    <ol focusgroup="toolbar block">
+      <li style="--item: i-secp256k1-temps-quantique"><a href="../../sources/google-et-kth/secp256k1-temps-quantique/"><time datetime="2026-12-08">8 déc.</time> <span class="toc-title" style="--vt: t-secp256k1-temps-quantique">Bitcoin : que mesurent les 21 secondes de l’étude quantique ?</span></a></li>
+    </ol>
+  </nav>
+  <details class="clavier">
+    <summary>Navigation au clavier</summary>
+    <dl>
+      <div><dt><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd></dt><dd>Passer d’un groupe à l’autre</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Changer de filtre</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Parcourir la liste des notes</dd></div>
+      <div><dt><kbd>Entrée</kbd></dt><dd>Ouvrir un lien</dd></div>
+    </dl>
+    <p>Les flèches dans les filtres et la liste demandent Chrome 155 ou plus récent. Ailleurs, <kbd>Tab</kbd> parcourt chaque lien.</p>
+  </details>
+  </div>
+</main>
+</div>
+</body>
+</html>
