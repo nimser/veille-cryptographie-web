@@ -17,11 +17,13 @@
   <p class="eyebrow">Veille · Décembre 2026</p>
   <p class="site-title"><a href="../../">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
 </header>
-<div class="menu">
+<!-- Un div, pas un aside : il ne sert qu’à la mise en page. Les deux nav ont chacune leur nom pour les lecteurs d’écran. -->
+  <div class="menu">
   <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
   <nav class="filtres" aria-label="Filtrer par source">
-    <ul>
-      <li><a href="../../notes/bn254/" aria-current="true">Toutes</a></li>
+    <!-- focusgroup : un seul arrêt de Tab pour tout le groupe, puis ← et →. focusgroupstart choisit l’élément d’arrivée. -->
+    <ul focusgroup="toolbar wrap">
+      <li><a href="../../notes/bn254/" aria-current="true" focusgroupstart>Toutes</a></li>
       <li><a href="../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
       <li><a href="../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
       <li><a href="../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
@@ -35,9 +37,10 @@
   <nav class="toc" aria-labelledby="toc-titre">
     <h2 id="toc-titre">Notes</h2>
     <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
-    <ol>
+    <!-- focusgroup … block : ↑ et ↓ parcourent les notes, Tab passe directement à la suite. -->
+    <ol focusgroup="toolbar block">
       <li style="--item: i-bitcoin-shrincs-p521"><a href="../../notes/bitcoin-shrincs-p521/"><time datetime="2026-12-07">7 déc.</time> <span class="toc-title" style="--vt: t-bitcoin-shrincs-p521">Bitcoin : un type de sortie avec SHRINCS et P‑521</span></a></li>
-      <li style="--item: i-bn254"><a href="../../notes/bn254/" aria-current="page"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
+      <li style="--item: i-bn254"><a href="../../notes/bn254/" aria-current="page" focusgroupstart><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
       <li style="--item: i-declaration-anthropic-openai"><a href="../../notes/declaration-anthropic-openai/"><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
       <li style="--item: i-chrome-p256"><a href="../../notes/chrome-p256/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-chrome-p256">Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</span></a></li>
       <li style="--item: i-lets-encrypt-mtc"><a href="../../notes/lets-encrypt-mtc/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-lets-encrypt-mtc">Let’s Encrypt accélère ses certificats post-quantiques</span></a></li>
@@ -47,6 +50,18 @@
       <li style="--item: i-pqai-keccak"><a href="../../notes/pqai-keccak/"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
     </ol>
   </nav>
+  <details class="clavier">
+    <summary>Navigation au clavier</summary>
+    <dl>
+      <div><dt><kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd></dt><dd>Passer d’un groupe à l’autre</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Changer de filtre, ou de note voisine en bas de page</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Parcourir la liste des notes</dd></div>
+      <div><dt><kbd>Entrée</kbd></dt><dd>Ouvrir un lien ou une définition</dd></div>
+      <div><dt><kbd>Échap</kbd></dt><dd>Fermer une définition</dd></div>
+      <div><dt>Flèches dans un schéma</dt><dd>Changer le choix coché</dd></div>
+    </dl>
+    <p>Les flèches dans les filtres, la liste et le bas de page demandent Chrome ou Edge 150 ou plus récent. Ailleurs, <kbd>Tab</kbd> parcourt chaque lien.</p>
+  </details>
   </div>
 <!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
 <main id="note" tabindex="-1">
@@ -112,8 +127,8 @@
 </div>
     </div>
   </article>
-  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
-  <nav class="pager" aria-label="Notes voisines">
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. focusgroup : ← et → passent d’un lien à l’autre. -->
+  <nav class="pager" aria-label="Notes voisines" focusgroup="toolbar">
     <a rel="prev" href="../../notes/bitcoin-shrincs-p521/"><span>Plus récente</span> Bitcoin : un type de sortie avec SHRINCS et P‑521</a>
     <a rel="next" href="../../notes/declaration-anthropic-openai/"><span>Plus ancienne</span> Deux laboratoires d’IA signalent des faiblesses cryptographiques</a>
   </nav>
