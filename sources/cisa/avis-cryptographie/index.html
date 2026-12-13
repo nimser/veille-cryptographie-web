@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L’alerte américaine ne désigne pas d’algorithme cassé</title>
-  <meta name="description" content="Les agences accélèrent la migration post-quantique. Une équipe web peut commencer par distinguer les clés qui servent à établir une connexion de celles qui servent à signer un certificat.">
+  <title>La NSA demande d’accélérer la migration post-quantique</title>
+  <meta name="description" content="Des entreprises d’IA signalent des découvertes qui touchent la cryptographie en service. La NSA demande aux responsables des systèmes de sécurité nationale d’agir dès maintenant.">
   <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
   <link rel="canonical" href="../../../notes/avis-cryptographie/">
   <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
@@ -43,7 +43,7 @@
     <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
     <!-- focusgroup … block : ↑ et ↓ parcourent les notes, Tab passe directement à la suite. -->
     <ol focusgroup="toolbar block">
-      <li style="--item: i-avis-cryptographie"><a href="../../../sources/cisa/avis-cryptographie/" aria-current="page" focusgroupstart><time datetime="2026-12-02">2 déc.</time> <span class="toc-title" style="--vt: t-avis-cryptographie">L’alerte américaine ne désigne pas d’algorithme cassé</span></a></li>
+      <li style="--item: i-avis-cryptographie"><a href="../../../sources/cisa/avis-cryptographie/" aria-current="page" focusgroupstart><time datetime="2026-12-02">2 déc.</time> <span class="toc-title" style="--vt: t-avis-cryptographie">La NSA demande d’accélérer la migration post-quantique</span></a></li>
     </ol>
   </nav>
   <details class="clavier">
@@ -65,14 +65,13 @@
   <article>
     <header class="note-head">
       <p class="meta"><time datetime="2026-12-02">2 déc.</time> · CISA</p>
-      <h1 style="--vt: t-avis-cryptographie">L’alerte américaine ne désigne pas d’algorithme cassé</h1>
+      <h1 style="--vt: t-avis-cryptographie">La NSA demande d’accélérer la migration post-quantique</h1>
     </header>
     <div class="note-body">
-<p class="tldr">Des entreprises américaines ont signalé des découvertes qui touchent des systèmes cryptographiques en service. Les trois agences <a class="ext" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">n’estiment pas la menace immédiate et généralisée</a> et ne nomment ni algorithme vulnérable ni clé compromise.</p>
-<h2>Ce que demandent les agences et les entreprises</h2>
-<ul><li>La déclaration commune rend le signalement public. Elle ne donne pas les détails nécessaires pour reproduire ou chiffrer le résultat.</li>
-<li>L’<a class="ext" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">avis technique de la NSA</a> demande aux responsables des systèmes de sécurité nationale américains d’accélérer dès maintenant leur migration. Ce n’est pas une date de retrait imposée à tous les sites web.</li>
-<li>Dans un <a class="ext" href="https://openai.com/index/joint-statement-post-quantum-cryptography/">texte distinct</a>, huit entreprises dont Apple, Cloudflare et OpenAI soutiennent cette migration. Le 5 décembre, <a class="int" href="../../../notes/declaration-anthropic-openai/">Anthropic et OpenAI expliquent ce qu’ils ont signalé aux agences</a>.</li></ul>
+<p class="tldr">Le 2 décembre, la Maison-Blanche, la NSA et la CISA <a class="ext" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">rendent public un signalement</a> : des entreprises américaines d’IA ont fait des découvertes qui touchent des systèmes cryptographiques en service. Le même jour, la NSA demande aux responsables des systèmes de sécurité nationale américains d’accélérer immédiatement leur passage au post-quantique.</p>
+<h2>Ce que les agences ont rendu public</h2>
+<p>La déclaration commune ne nomme aucun algorithme vulnérable. Les agences estiment que la menace n’est pas « immédiate et généralisée ». L’<a class="ext" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">avis technique de la NSA</a> s’adresse aux opérateurs de systèmes de sécurité nationale. Il ne fixe pas de date de retrait pour les sites web.</p>
+<p>Dans un <a class="ext" href="https://openai.com/index/joint-statement-post-quantum-cryptography/">texte distinct</a>, huit entreprises dont Apple, Cloudflare et OpenAI soutiennent cette migration. Le cours du bitcoin <a class="ext" href="https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html">chute dans les heures qui suivent l’alerte</a>. Le 5 décembre, <a class="int" href="../../../notes/declaration-anthropic-openai/">Anthropic et OpenAI précisent l’origine du signalement</a> sans annoncer de rupture de secp256k1.</p>
 <h2>Par où commencer sur un service web ?</h2>
 <p>Sur une connexion HTTPS, relever séparément l’échange de clés et l’authentification. Un serveur peut déjà négocier un échange hybride tout en présentant un certificat signé avec une courbe classique.</p>
 <figure class="schema steps">
@@ -84,7 +83,6 @@
 </figure>
 <p><a class="int" href="../../../notes/cloudflare-2027/">Derrière Cloudflare</a>, faire ce relevé sur les deux connexions : celle du navigateur vers le proxy et celle du proxy vers l’origine. Pour <a class="int" href="../../../notes/openssh-p384/">SSH</a>, ajouter un troisième contrôle : la clé avec laquelle le client s’authentifie.</p>
 <p><a class="ext" href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Mozilla explique le 3 décembre</a> ne pas avoir reçu le détail des découvertes. Sa décision de privilégier P‑384 en l’absence d’échange hybride est une mesure de précaution, pas une démonstration contre Bitcoin.</p>
-<p>Le cours du bitcoin a <a class="ext" href="https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html">chuté dans les heures qui ont suivi l’alerte</a>. Cette réaction du marché ne prouve pas qu’une signature sur secp256k1 ait été falsifiée.</p>
 <p class="origin">Source principale : <a class="ext" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Déclaration commune de l’ONCD, de la NSA et de la CISA</a></p>
 <!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
 
