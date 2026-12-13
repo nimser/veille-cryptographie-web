@@ -15,6 +15,7 @@
 .lead { view-transition-name: chapeau; }
 .filtres { view-transition-name: filtres; }
 .toc h2 { view-transition-name: sommaire; }
+.clavier { view-transition-name: clavier; }
 
 /* Chaque nom doit être unique dans la page : il vient de l’attribut style="--item: …" posé dans le HTML. */
 .toc li {
@@ -85,7 +86,10 @@
   top: 1rem;
   max-block-size: calc(100dvh - 2rem);
   overflow-y: auto;
-  margin-block-start: 1.25rem;
+  margin-block-start: 0.9rem;
+  /* overflow coupe aussi les contours de focus : la marge intérieure leur laisse de la place. */
+  padding: 0.35rem;
+  margin-inline: -0.35rem;
 }
 
 /* Filtres par source */
@@ -149,6 +153,32 @@
   font-weight: 600;
 }
 
+/* Légende du clavier, repliée par défaut avec details et summary. */
+.clavier {
+  margin-block-start: 1.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.clavier summary { cursor: pointer; font-family: var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.clavier dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem; margin: 0.5rem 0 0; }
+/* display: contents : les div servent à regrouper dt et dd, la grille place directement leurs enfants. */
+.clavier dl > div { display: contents; }
+.clavier dt { white-space: nowrap; }
+.clavier dd { margin: 0; }
+.clavier p { margin-block-start: 0.5rem; }
+
+kbd {
+  padding: 0 0.3em;
+  border: 1px solid var(--line);
+  border-block-end-width: 2px;
+  border-radius: 0.2rem;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
 main {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -201,7 +231,7 @@ main:focus { outline: none; }
   padding-block-end: 0;
 }
 
-.accueil .menu { position: static; max-block-size: none; overflow: visible; margin-block-start: 2rem; }
+.accueil .menu { position: static; max-block-size: none; overflow: visible; margin-block-start: 2rem; padding: 0; margin-inline: 0; }
 
 /* Définitions : un popover ouvert par popovertarget se place à côté de son bouton grâce à position-area. */
 /* position-try-fallbacks le retourne s’il déborde de l’écran. */
@@ -227,6 +257,6 @@ main:focus { outline: none; }
   .layout, .accueil .layout { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
   .site, .menu, main, .accueil main { grid-column: 1; grid-row: auto; }
   .accueil main { inline-size: auto; justify-self: stretch; }
-  .menu { position: static; max-block-size: none; overflow: visible; }
+  .menu { position: static; max-block-size: none; overflow: visible; padding: 0; margin-inline: 0; }
   .toc a { grid-template-columns: 4.5rem 1fr; align-items: baseline; padding-block: 0.3rem; }
 }
