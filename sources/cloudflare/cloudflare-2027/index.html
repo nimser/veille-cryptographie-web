@@ -75,6 +75,8 @@
 <h2>Pourquoi l’authentification passe devant</h2>
 <p>Le chiffrement a été migré en premier à cause du <button type="button" class="ctx" popovertarget="ctx-hndl">stockage pour déchiffrement ultérieur</button>. Casser l’authentification plus tard ne révèle rien du passé, elle pouvait donc attendre. <a class="ext" href="https://blog.cloudflare.com/project-quantum-leap/#:~:text=AI%2Daccelerated%20research%20changed%20that">Selon Cloudflare</a>, la recherche accélérée par l’IA a changé ce calcul. Remplacer l’authentification de tous les systèmes d’Internet peut prendre des années.</p>
 
+<p>Si Cloudflare termine TLS, le navigateur établit le premier secret de session avec Cloudflare. Cloudflare en négocie un autre avec votre serveur d’origine. Un échange hybride sur le premier trajet ne dit rien du second, ni de <a class="int" href="../../../notes/avis-cryptographie/">l’algorithme qui authentifie le serveur</a>.</p>
+
 <figure class="schema segments" aria-labelledby="seg-caption">
   <figcaption id="seg-caption">Un site derrière Cloudflare</figcaption>
   <ol>
@@ -86,7 +88,7 @@
   </ol>
   <p class="note">Côté navigateur, les certificats restent classiques jusqu’aux premiers <button type="button" class="ctx" popovertarget="ctx-mtc">certificats MTC</button> de Cloudflare, prévus début 2027. Vers l’origine, Cloudflare <a class="ext" href="https://blog.cloudflare.com/project-quantum-leap/#:~:text=post%2Dquantum%20authentication%20with%20private%20CA">accepte déjà</a> une authentification post-quantique avec une autorité privée.</p>
 </figure>
-<p>Le tableau de bord Cloudflare indique la part du trafic de chaque domaine chiffrée en post-quantique. Sur l’ensemble du réseau, <a class="ext" href="https://radar.cloudflare.com/post-quantum">73 % des connexions de navigateurs</a> le sont.</p>
+<p>Le tableau de bord Cloudflare indique la part du trafic qui utilise un échange post-quantique pour chaque domaine. <a class="ext" href="https://radar.cloudflare.com/post-quantum">Cloudflare Radar</a> suit cette part côté visiteurs. Ce n’est pas une mesure de la part de certificats post-quantiques.</p>
 
 <figure class="schema timeline" aria-labelledby="cf-caption">
   <figcaption id="cf-caption">Calendrier annoncé, échéance de chaque étape</figcaption>
@@ -106,7 +108,7 @@
 </div>
 <div id="ctx-mtc" popover role="group" aria-labelledby="ctx-mtc-t">
   <p class="ctx-title" id="ctx-mtc-t">Merkle Tree Certificates</p>
-  <p>L’autorité inscrit les certificats dans un arbre de Merkle et signe périodiquement des sous-arbres de référence. Un certificat relatif à l’un d’eux porte une preuve d’inclusion au lieu d’une signature, ce qui compense la taille des signatures post-quantiques.</p>
+  <p>L’autorité inscrit les données des certificats dans un journal organisé en arbre de Merkle. Si le navigateur connaît déjà un sous-arbre authentifié, le serveur peut fournir une preuve d’inclusion sans retransmettre les signatures de ce sous-arbre.</p>
   <button type="button" class="close" popovertarget="ctx-mtc" popovertargetaction="hide" autofocus>Fermer</button>
 </div>
     </div>

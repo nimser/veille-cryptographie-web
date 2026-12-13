@@ -72,6 +72,8 @@
 
 <p class="tldr">Le <a class="ext" href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">commit du 3 décembre</a> fait générer par défaut à <code>ssh-keygen</code> une clé ECDSA P‑384 au lieu d’Ed25519. Le changement n’est dans aucune version publiée au moment du commit.</p>
 
+<p>Sur <a class="int" href="../../../notes/avis-cryptographie/">une connexion HTTPS</a>, le navigateur vérifie la clé du serveur à partir d’un certificat. Dans le cas courant en SSH, le client compare la clé d’hôte à celle enregistrée dans <code>known_hosts</code>. Le serveur vérifie de son côté la signature du client à l’aide d’une clé publique autorisée, souvent dans <code>authorized_keys</code>. Aucune de ces deux clés n’est le secret qui chiffre la session.</p>
+
 <figure class="schema steps" aria-labelledby="ssh-caption">
   <figcaption id="ssh-caption">Les trois opérations cryptographiques d’une connexion SSH</figcaption>
   <ol>
@@ -92,7 +94,7 @@
     </li>
   </ol>
 </figure>
-<p>Le commit ne touche que les clés des étapes 2 et 3. L’étape 1 est déjà post-quantique si les deux côtés sont à jour.</p>
+<p>Le commit change le type de clé généré quand aucun type n’est demandé. Il ne remplace pas les clés déjà déployées et ne change pas l’échange de clés négocié à l’étape 1.</p>
 
 <h2>Les clés post-quantiques</h2>
 <p>OpenSSH 10.6, publié le 6 octobre, <a class="ext" href="https://www.openssh.org/releasenotes.html#:~:text=enable%20hybrid%20post%2Dquantum%20ssh%2Dmldsa44%2Ded25519%20signature">active la signature hybride</a> <code>ssh-mldsa44-ed25519</code>, qui combine ML‑DSA‑44 et Ed25519. Les clés générées avec la version expérimentale d’OpenSSH 10.4 sont à régénérer.</p>

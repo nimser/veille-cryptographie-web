@@ -82,12 +82,12 @@
 </ul>
 
 <h2>Ce que l’avis de la NSA laisse lire</h2>
-<p>L’<a class="ext" href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">avis technique de la NSA</a> demande d’inventorier les algorithmes absents de ses suites CNSA, dont « les courbes elliptiques autres que P‑384 ou P‑521 pour ECDH ou ECDSA » et EdDSA. Il cite RSA 3072 et P‑384 comme base pour les nouvelles racines de confiance et ne vise pas RSA. <a class="ext" href="https://words.filippo.io/nsa-advisory/#:~:text=256%2Dbit%20elliptic%20curves%20(P%2D256%20and%20Curve25519%2FX25519%2FEd25519)%20are%20likely%20broken">Filippo Valsorda en conclut</a> que les courbes de 256 bits sont probablement plus faibles que prévu.</p>
-<p><a class="ext" href="https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/#:~:text=based%20largely%20on%20speculation%20and%20guesswork">Neil Madden rappelle</a> qu’aucun résultat n’est publié. Il relaie une hypothèse d’Alfred Menezes : une attaque en racine cubique de la taille du groupe, là où la meilleure attaque connue est en racine carrée.</p>
+<p>L’<a class="ext" href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">avis technique de la NSA</a> demande d’inventorier les algorithmes absents de ses suites CNSA, dont « les courbes elliptiques autres que P‑384 ou P‑521 pour ECDH ou ECDSA » et EdDSA. Pour les nouvelles racines de confiance, il cite RSA 3072 ou P‑384. Cette liste indique ce que la NSA recommande pour la transition, pas les algorithmes que les laboratoires ont attaqués. <a class="ext" href="https://words.filippo.io/nsa-advisory/#:~:text=256%2Dbit%20elliptic%20curves%20(P%2D256%20and%20Curve25519%2FX25519%2FEd25519)%20are%20likely%20broken">Filippo Valsorda en conclut</a> que les courbes de 256 bits sont probablement plus faibles que prévu.</p>
+<p><a class="ext" href="https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/#:~:text=based%20largely%20on%20speculation%20and%20guesswork">Neil Madden rappelle</a> que les laboratoires n’ont publié ni méthode ni mesure. Pour situer les ordres de grandeur, partons de la clé : on calcule le point public à partir de la clé privée. Retrouver la clé privée à partir de ce point est le problème du logarithme discret. Les attaques génériques comme celle de Pollard demandent un travail de l’ordre de la racine carrée de la taille du groupe. Alfred Menezes prend la racine cubique comme hypothèse de comparaison.</p>
 
 <!-- Schéma sans JavaScript : le CSS lit le bouton radio coché avec :has() et change --v, donc la longueur des barres. -->
 <figure class="schema bars levels" style="--max: 260; --mark: 128" aria-labelledby="levels-caption">
-  <figcaption id="levels-caption"><button type="button" class="ctx" popovertarget="ctx-bits">Bits de sécurité</button> selon la meilleure attaque</figcaption>
+  <figcaption id="levels-caption"><button type="button" class="ctx" popovertarget="ctx-bits">Bits de sécurité</button> dans deux modèles de calcul</figcaption>
   <fieldset>
     <legend>Attaque sur le logarithme discret</legend>
     <label><input type="radio" name="attaque" value="sqrt" checked> Racine carrée, connue depuis des décennies</label>
@@ -97,11 +97,25 @@
     <div style="--sqrt: 128; --cbrt: 85"><dt>Courbes de 256 bits : P‑256, secp256k1, X25519, Ed25519</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>128 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>85 bits</span></dd></div>
     <div style="--sqrt: 192; --cbrt: 128"><dt>P‑384</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>192 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>128 bits</span></dd></div>
     <div style="--sqrt: 260; --cbrt: 173"><dt>P‑521</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>260 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>173 bits</span></dd></div>
-    <div style="--sqrt: 80; --cbrt: 80"><dt>RSA‑1024, pour comparaison</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>80 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>80 bits</span></dd></div>
   </dl>
   <p class="note">Le trait vertical marque 128 bits, le niveau visé pour les courbes de 256 bits. Chaque bit perdu divise par deux le travail de l’attaquant : 85 bits au lieu de 128, c’est 2<sup>43</sup> fois moins de calcul, environ 9 000 milliards.</p>
 </figure>
-<p>Dans cette hypothèse, P‑384 garderait les 128 bits que P‑256 offrait. C’est ce qui en fait une solution provisoire avant ML‑DSA et ML‑KEM.</p>
+<p>Ce calcul donne 128 bits pour P‑384 dans l’hypothèse cubique. Il ne mesure pas la sécurité de P‑384 face à la méthode non publiée. <a class="int" href="../../../notes/bn254/">Le cas de BN254</a> montre pourquoi deux courbes de taille voisine n’ont pas forcément la même résistance : une propriété de leur structure peut changer le calcul.</p>
+
+<h2>Le coût de la première clé n’est pas toujours celui de la suivante</h2>
+<p>« 85 bits » donne un ordre de grandeur en opérations, pas en euros ni en secondes. Il faut connaître le type d’opération, la mémoire et le matériel. Il faut aussi savoir si le calcul repart de zéro pour chaque clé. Dans une <a class="ext" href="https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588">analyse du risque pour Bitcoin</a>, l’auteur relève que rien de public ne permet de trancher ce dernier point.</p>
+<figure class="schema">
+  <figcaption>Même coût pour une clé, coût différent pour cent</figcaption>
+  <table>
+    <thead><tr><th scope="col">Modèle</th><th scope="col">Préparation</th><th scope="col">Par clé</th><th scope="col">100 clés</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Calcul indépendant</th><td>0</td><td>101</td><td>10 100</td></tr>
+      <tr><th scope="row">Préparation réutilisable</th><td>100</td><td>1</td><td>200</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Exemple en unités de travail, sans rapport avec le coût d’une attaque contre Bitcoin. Les deux modèles coûtent 101 unités pour une clé.</p>
+</figure>
+<p>Ce partage du coût a déjà joué dans <a class="ext" href="https://weakdh.org/">Logjam</a> : les chercheurs ont préparé un calcul pour un nombre premier partagé par de nombreux serveurs TLS. Ils ont ensuite pu traiter des connexions individuelles bien plus vite. Cela concernait Diffie‑Hellman sur corps fini, pas les courbes de Bitcoin. Dans <a class="int" href="../../../notes/secp256k1-temps-quantique/">l’étude quantique de Google et KTH</a>, les auteurs séparent aussi les deux phases, mais décrivent un autre algorithme.</p>
 
 <h2>À faire</h2>
 <p><a class="ext" href="https://words.filippo.io/nsa-advisory/#:~:text=In%20short%3A%20get%20your%20TLS%20connections%20to%20X25519MLKEM768">Filippo Valsorda résume</a> les priorités :</p>

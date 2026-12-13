@@ -24,7 +24,7 @@ Chaque page est un dossier qui contient un `index.html`. Le lien `notes/bn254/` 
 - **Filtres en liens.** Chaque filtre est une page. Le filtre choisi reste dans l’URL et `aria-current` marque le filtre actif.
 - **Transitions entre pages.** `@view-transition` et `view-transition-name`, dans `style.css`, font glisser le menu et les titres d’une page à l’autre.
 - **Définitions en popover.** Un bouton `popovertarget` ouvre un `<div popover>` sans JavaScript.
-- **Schémas interactifs.** Des boutons radio et des cases à cocher changent l’affichage grâce au sélecteur `:has()`.
+- **Schémas interactifs.** Des boutons radio changent l’affichage grâce au sélecteur `:has()`. Dans les arbres des notes Bitcoin et Let’s Encrypt, les radios sélectionnent un cas de vérification. Les verdicts restent lisibles les uns à la suite des autres sans CSS.
 - **Navigation au clavier.** L’attribut `focusgroup` fait des filtres, de la liste des notes et des liens de bas de page un seul arrêt de la touche Tab chacun, parcouru ensuite avec les flèches. Il fonctionne dans Chrome 155 ou plus récent, et les navigateurs qui ne le connaissent pas l’ignorent. Une légende repliable, en `<details>`, rappelle les touches à la fin du menu.
 - **Accessibilité.** Le lien d’évitement est le premier arrêt de la touche Tab. Le menu contient deux `<nav>`, chacune nommée par `aria-label` ou `aria-labelledby` pour les lecteurs d’écran. Les titres sont hiérarchisés et les animations s’arrêtent si on demande moins de mouvement.
 

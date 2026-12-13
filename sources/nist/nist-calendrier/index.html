@@ -91,11 +91,12 @@
 </ol>
 
 <h2>Les normes de remplacement</h2>
+<p>Un KEM prend la clé publique du destinataire et produit deux valeurs : un secret et une encapsulation que l’on peut transmettre. Avec sa clé privée, le destinataire retrouve le même secret à partir de cette encapsulation. Une signature sert à vérifier qu’un message vient du détenteur d’une clé de signature et que le message n’a pas changé. C’est pourquoi <a class="int" href="../../../notes/avis-cryptographie/">une connexion TLS</a> peut adopter ML‑KEM avant de changer d’algorithme de signature.</p>
 <table>
   <caption>Normes post-quantiques du NIST publiées en 2024</caption>
   <thead><tr><th scope="col">Norme</th><th scope="col">Algorithme</th><th scope="col">Usage</th><th scope="col">Fondé sur</th></tr></thead>
   <tbody>
-    <tr><th scope="row">FIPS 203</th><td>ML‑KEM</td><td>Établissement de clés</td><td>Réseaux euclidiens</td></tr>
+    <tr><th scope="row">FIPS 203</th><td><a class="ext" href="https://csrc.nist.gov/pubs/fips/203/final">ML‑KEM</a></td><td>Établissement de clés</td><td>Réseaux euclidiens</td></tr>
     <tr><th scope="row">FIPS 204</th><td>ML‑DSA</td><td>Signature</td><td>Réseaux euclidiens</td></tr>
     <tr><th scope="row">FIPS 205</th><td>SLH‑DSA</td><td>Signature</td><td>Fonctions de hachage</td></tr>
   </tbody>

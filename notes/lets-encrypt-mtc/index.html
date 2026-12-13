@@ -80,29 +80,36 @@
 
 <p class="tldr">Let’s Encrypt <a class="ext" href="https://letsencrypt.org/2026/12/03/crypto-algorithms#:~:text=we%20are%20aiming%20to%20make%20MTCs%20generally%20available">vise début février 2027</a> pour proposer des <button type="button" class="ctx" popovertarget="ctx-mtc">Merkle Tree Certificates</button> avec <button type="button" class="ctx" popovertarget="ctx-mldsa">ML‑DSA</button>, sans calendrier ferme.</p>
 
-<!-- Schéma sans JavaScript : le CSS lit la feuille cochée avec :has() et colore les nœuds repérés par data-node. -->
-<figure class="schema merkle" aria-labelledby="merkle-caption">
-  <figcaption id="merkle-caption">Preuve d’inclusion dans un sous-arbre de référence</figcaption>
-  <fieldset>
-    <legend>Certificat à vérifier</legend>
-    <label><input type="radio" name="feuille" value="A"> A</label>
-    <label><input type="radio" name="feuille" value="B"> B</label>
-    <label><input type="radio" name="feuille" value="C" checked> C</label>
-    <label><input type="radio" name="feuille" value="D"> D</label>
-  </fieldset>
+<h2>Pourquoi signer un arbre ?</h2>
+<p>Un certificat associe un nom de domaine à une clé publique. Avec <a class="int" href="../../notes/chrome-p256/">une chaîne X.509 classique</a>, le navigateur vérifie la signature de l’autorité sur le certificat du site. Une signature ML‑DSA‑44 prend 2 420 octets. Sur un million de connexions qui transmettent le certificat, cette seule signature représente 2,42 Go de données.</p>
+<p>Dans le <a class="ext" href="https://www.ietf.org/archive/id/draft-ietf-plants-merkle-tree-certs-09.html#name-overview">projet MTC de l’IETF</a>, le navigateur peut recevoir à l’avance les références de sous-arbres et en vérifier les signatures. Au moment de la connexion, un site présente ses données de certificat et une preuve courte qui les rattache à une référence déjà reconnue. La signature n’a pas disparu : elle sert à authentifier la référence, plutôt que d’être répétée par chaque site.</p>
+
+<figure class="schema merkle cases" aria-labelledby="merkle-caption">
+  <figcaption id="merkle-caption">Le navigateur vérifie le certificat C</figcaption>
   <ul class="tree">
-    <li><span class="node root">Sous-arbre signé par l’autorité</span>
+    <li><span class="node root">Racine : H(H(A, B), H(C, D))</span>
       <ul>
-        <li><span class="node" data-node="AB">H(A, B)</span>
-          <ul><li><span class="node" data-node="A">A</span></li><li><span class="node" data-node="B">B</span></li></ul></li>
-        <li><span class="node" data-node="CD">H(C, D)</span>
-          <ul><li><span class="node" data-node="C">C</span></li><li><span class="node" data-node="D">D</span></li></ul></li>
+        <li><span class="node proof">H(A, B) · fourni</span>
+          <ul><li><span class="node">A</span></li><li><span class="node">B</span></li></ul></li>
+        <li><span class="node computed">H(C, D) · recalculé</span>
+          <ul><li><span class="node computed">C · haché par le navigateur</span></li><li><span class="node proof">D · fourni</span></li></ul></li>
       </ul>
     </li>
   </ul>
-  <p class="legend"><span class="key path">hachés recalculés</span> <span class="key proof">hachés fournis par le certificat</span> <span class="key known">racine déjà connue du navigateur</span></p>
+  <p>Les lettres sont des hachés. La notation H(x, y) désigne le hachage de deux valeurs dans cet ordre. Le serveur envoie les données de C et deux hachés voisins : D et H(A, B). Le navigateur recalcule C, combine C avec D, puis combine les deux branches dans l’ordre. Il n’a pas besoin de connaître les données de A, B ou D.</p>
+  <fieldset class="case-controls">
+    <legend>Quel certificat le navigateur peut-il vérifier ?</legend>
+    <label><input type="radio" name="certificat" value="a" checked> C intact, référence connue</label>
+    <label><input type="radio" name="certificat" value="b"> Clé publique de C remplacée</label>
+    <label><input type="radio" name="certificat" value="c"> Référence inconnue</label>
+  </fieldset>
+  <div class="case-results">
+    <p class="case-a"><strong>C intact, référence connue : preuve valide.</strong> Le résultat correspond à la racine déjà vérifiée par le navigateur.</p>
+    <p class="case-b"><strong>Clé publique de C remplacée : preuve invalide.</strong> Le haché de C change. En gardant la même preuve, le navigateur n’obtient plus la racine attendue.</p>
+    <p class="case-c"><strong>Référence inconnue : preuve insuffisante.</strong> Le navigateur peut recalculer une racine sans savoir qui l’a authentifiée. Le projet prévoit un certificat autonome qui transporte les signatures nécessaires.</p>
+  </div>
 </figure>
-<p>Le navigateur recalcule la racine à partir du certificat et des hachés voisins. Le certificat n’embarque donc aucune signature ML‑DSA.</p>
+<p>La preuve d’inclusion authentifie les données du certificat. Le serveur doit encore prouver qu’il détient la clé privée associée. <a class="int" href="../../notes/bitcoin-shrincs-p521/">La proposition Bitcoin</a> utilise la même séparation : prouver qu’un script appartient à l’arbre ne dispense pas de satisfaire ce script.</p>
 
 <h2>Pour les clients ACME</h2>
 <p>Let’s Encrypt <a class="ext" href="https://letsencrypt.org/2026/12/03/crypto-algorithms#:~:text=We%20recommend%20that%20all%20ACME%20client%20developers%20implement%20support%20for%20MTCs">recommande</a> aux développeurs de clients <button type="button" class="ctx" popovertarget="ctx-acme">ACME</button> :</p>
@@ -139,12 +146,12 @@
 <!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
 <div id="ctx-mtc" popover role="group" aria-labelledby="ctx-mtc-t">
   <p class="ctx-title" id="ctx-mtc-t">Merkle Tree Certificates</p>
-  <p>L’autorité inscrit les certificats dans un arbre de Merkle et signe périodiquement des sous-arbres de référence. Un certificat relatif à l’un d’eux porte une preuve d’inclusion au lieu d’une signature, ce qui compense la taille des signatures post-quantiques.</p>
+  <p>L’autorité inscrit les données des certificats dans un journal organisé en arbre de Merkle. Si le navigateur connaît déjà un sous-arbre authentifié, le serveur peut fournir une preuve d’inclusion sans retransmettre les signatures de ce sous-arbre.</p>
   <button type="button" class="close" popovertarget="ctx-mtc" popovertargetaction="hide" autofocus>Fermer</button>
 </div>
 <div id="ctx-mldsa" popover role="group" aria-labelledby="ctx-mldsa-t">
   <p class="ctx-title" id="ctx-mldsa-t">ML‑DSA</p>
-  <p>Signature post-quantique normalisée dans FIPS 204, fondée sur les réseaux euclidiens. Une signature ML‑DSA‑44 fait 2 420 octets, contre 64 pour ECDSA P‑256.</p>
+  <p>Signature post-quantique normalisée dans FIPS 204, fondée sur les réseaux euclidiens. Une signature ML‑DSA‑44 fait 2 420 octets. Les deux entiers d’une signature ECDSA P‑256 tiennent en 64 octets bruts, avant encodage.</p>
   <button type="button" class="close" popovertarget="ctx-mldsa" popovertargetaction="hide" autofocus>Fermer</button>
 </div>
 <div id="ctx-acme" popover role="group" aria-labelledby="ctx-acme-t">

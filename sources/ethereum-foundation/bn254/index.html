@@ -83,6 +83,10 @@
   <p class="note">Perdre 28 bits divise le travail de l’attaquant par 2<sup>28</sup>, environ 270 millions. L’estimation de 100 bits vient du <a class="ext" href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/">projet de l’IRTF sur les courbes à couplage</a>.</p>
 </figure>
 
+<h2>Ce qu’un contrat vérifie</h2>
+<p>Dans un mixeur, le contrat vérifie qu’un retrait correspond à un dépôt autorisé sans apprendre lequel. Il reçoit une preuve, pas l’ensemble des données utilisées pour la construire. Si la preuve repose sur BN254 et que ses hypothèses ne tiennent plus, le contrat risque d’accepter une preuve invalide. Ce n’est pas le même calcul que la vérification d’une <a class="int" href="../../../notes/bitcoin-shrincs-p521/">signature de dépense sur Bitcoin</a>.</p>
+<p>Le couplage transpose certains calculs de courbe vers un corps fini. C’est dans ce corps que le crible exTNFS réduit le coût du logarithme discret. Les <a class="int" href="../../../notes/declaration-anthropic-openai/">ordres de grandeur des courbes sans couplage</a> ne s’appliquent donc pas directement.</p>
+
 <h2>Qui est concerné</h2>
 <ul>
   <li>Tornado Cash, RAILGUN et Privacy Pools.</li>

@@ -80,7 +80,8 @@
 
 <p class="tldr">La <a class="ext" href="https://blog.ethereum.org/2026/11/23/pqai-0">feuille de route PQAI</a> remplace les courbes elliptiques par des signatures fondées sur le hachage, pour les validateurs comme pour les comptes. La fonction retenue est <a class="ext" href="https://blog.ethereum.org/2026/11/24/pqai-1#:~:text=We%20recommend%20Keccak%2D256">Keccak‑256</a>.</p>
 
-<h2>Ce qui a changé</h2>
+<h2>Pourquoi le choix du hachage change le coût des preuves</h2>
+<p>Un haché est une empreinte de taille fixe. Dans <a class="int" href="../../notes/lets-encrypt-mtc/">un arbre de Merkle</a>, une preuve permet de remonter d’une feuille à une racine à coups de hachages. Un SNARK peut, lui, prouver qu’un calcul a respecté ses règles sans obliger le vérificateur à le refaire. Si le calcul contient des milliers de hachages, les exprimer dans le système de preuve peut coûter plus cher que de les exécuter directement.</p>
 <p>Prouver un haché standard coûtait trop cher, d’où les fonctions conçues pour les preuves comme <button type="button" class="ctx" popovertarget="ctx-poseidon">Poseidon</button>. Les <button type="button" class="ctx" popovertarget="ctx-snark-binaire">SNARK sur corps binaires</button> prouvent désormais plus de 500 000 hachés par seconde. La performance ne départage plus les candidats : la sécurité décide.</p>
 
 <figure class="schema bars" style="--max: 100" aria-labelledby="rounds-caption">
@@ -91,7 +92,7 @@
     <div style="--v: 20.8"><dt>Keccak‑256, collision pratique</dt><dd>5 / 24</dd></div>
     <div style="--v: 25.0"><dt>Keccak‑256, meilleure attaque</dt><dd>6 / 24</dd></div>
   </dl>
-  <p class="note">Les tours que personne ne sait attaquer forment la marge de sécurité : moins de la moitié pour SHA2‑256, les trois quarts pour Keccak‑256.</p>
+  <p class="note">Une collision est une paire de messages différents avec le même haché. Ces travaux réduisent le nombre de tours avant de chercher une collision. La part de tours atteinte aide à comparer les résultats, mais ne mesure pas le nombre de bits de sécurité de chaque fonction complète.</p>
 </figure>
 
 <table>
@@ -132,7 +133,7 @@
 </div>
 <div id="ctx-extension" popover role="group" aria-labelledby="ctx-extension-t">
   <p class="ctx-title" id="ctx-extension-t">Extension de longueur</p>
-  <p>Avec une construction Merkle‑Damgård comme SHA‑2, connaître H(m) permet de calculer H(m ‖ suffixe) sans connaître m. SHA2‑256 n’est donc pas un oracle aléatoire et les schémas qui l’utilisent doivent s’en protéger.</p>
+  <p>Avec SHA‑256, connaître H(m) et la longueur de m permet de calculer le haché de m suivi de son remplissage puis d’un suffixe, sans connaître m. C’est une raison de ne pas utiliser directement SHA‑256 avec un préfixe secret pour authentifier un message. HMAC est conçu pour cet usage.</p>
   <button type="button" class="close" popovertarget="ctx-extension" popovertargetaction="hide" autofocus>Fermer</button>
 </div>
     </div>

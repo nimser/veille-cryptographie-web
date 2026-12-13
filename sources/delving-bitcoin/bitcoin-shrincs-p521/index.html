@@ -70,27 +70,36 @@
     <div class="note-body">
 <!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
 
-<p class="tldr">La confiance dans l’<button type="button" class="ctx" popovertarget="ctx-ecdlp">ECDLP</button> de secp256k1 s’érode. Les auteurs <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1#:~:text=Thus%2C%20we%20propose%20a%20Merkle%20tree%20of%20Tapscript">proposent une sortie</a> dont la signature de long terme repose uniquement sur SHA‑256.</p>
+<p class="tldr">Des développeurs Bitcoin <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1">proposent un nouveau type de sortie</a> : un même paiement pourrait être dépensé avec une signature P‑521 pendant la transition ou avec une signature <button type="button" class="ctx" popovertarget="ctx-shrincs">SHRINCS</button>, fondée sur SHA‑256. Le réseau n’a pas adopté cette proposition.</p>
 
-<h2>Structure proposée</h2>
-<p>Une sortie de type <button type="button" class="ctx" popovertarget="ctx-p2mr">P2MR</button> engage la racine d’un arbre de scripts, avec deux versions de feuilles.</p>
-<!-- Schéma sans JavaScript : quand la case est cochée, le CSS barre les feuilles ECC avec :has(). -->
-<figure class="schema" aria-labelledby="leaf-caption">
-  <figcaption id="leaf-caption">Arbre de scripts d’une sortie</figcaption>
-  <p class="toggle"><input type="checkbox" id="tripwire-on"> <label for="tripwire-on">Désactiver les feuilles ECC</label></p>
+<h2>Recevoir un paiement, puis le dépenser</h2>
+<p>Quand Alice paie Bob, la transaction crée une <strong>sortie</strong> : un montant et une règle pour pouvoir le dépenser. Bob dépensera cette sortie dans une autre transaction. Sa signature autorise cette dépense, elle ne chiffre pas la transaction.</p>
+<p>Avec une sortie inspirée de <button type="button" class="ctx" popovertarget="ctx-p2mr">P2MR</button>, Bob prépare deux scripts, un par condition de dépense. La sortie ne stocke que la racine de l’arbre. Pour dépenser, Bob révèle le script choisi et le haché de son voisin. Les nœuds recalculent la racine, la comparent à celle de la sortie et vérifient la signature demandée par le script.</p>
+
+<figure class="schema spending cases" aria-labelledby="leaf-caption">
+  <figcaption id="leaf-caption">Une sortie de Bob, deux chemins de dépense</figcaption>
   <ul class="tree">
-    <li><span class="node root">Racine engagée dans la sortie</span>
+    <li><span class="node root">Racine dans la sortie : H(haché A, haché B)</span>
       <ul>
-        <li class="leaf pqc"><span class="node">Feuille PQC</span>
-          <ul class="sigs"><li>SHRINCS</li><li>SHRINCS + P‑521</li><li>SHRINCS + P‑521 + secp256k1</li></ul></li>
-        <li class="leaf ecc"><span class="node">Feuille ECC</span>
-          <ul class="sigs"><li>P‑521</li><li>P‑521 + secp256k1</li></ul>
-          <p class="when-off">Si elle est désactivée, les fonds restent dépensables par la feuille SHRINCS.</p></li>
+        <li><span class="node script-a">Script A : signature P‑521</span></li>
+        <li><span class="node script-b">Script B : signature SHRINCS</span></li>
       </ul>
     </li>
   </ul>
+  <fieldset class="case-controls">
+    <legend>Dépense à vérifier</legend>
+    <label><input type="radio" name="depense" value="a" checked> Script A, P‑521 autorisé</label>
+    <label><input type="radio" name="depense" value="b"> Script A, P‑521 désactivé</label>
+    <label><input type="radio" name="depense" value="c"> Script B, P‑521 désactivé</label>
+  </fieldset>
+  <div class="case-results">
+    <p class="case-a"><strong>Script A, P‑521 autorisé : accepté.</strong> Bob fournit le script A, le haché de B et une signature P‑521 valide. Les nœuds retrouvent la racine et acceptent la signature.</p>
+    <p class="case-b"><strong>Script A, P‑521 désactivé : refusé.</strong> La preuve retrouve toujours la même racine. Elle montre que le script A faisait partie de la sortie, pas qu’il est encore autorisé par le réseau.</p>
+    <p class="case-c"><strong>Script B, P‑521 désactivé : accepté.</strong> Bob fournit le script B, le haché de A et une signature SHRINCS valide. Il dépense la même sortie, sans changer la racine.</p>
+  </div>
+  <p class="note">Exemple à deux scripts. Les verdicts supposent que le reste de la transaction est valide.</p>
 </figure>
-<p>La désactivation passerait par un soft fork ou par le <button type="button" class="ctx" popovertarget="ctx-tripwire">Tripwire</button>. Un portefeuille doit donc toujours prévoir un chemin <button type="button" class="ctx" popovertarget="ctx-shrincs">SHRINCS</button>. Les variantes hybrides avec secp256k1 ont été ajoutées le 8 décembre.</p>
+<p>Les auteurs envisagent de désactiver la famille de scripts qui repose uniquement sur des courbes, par un soft fork ou par le <button type="button" class="ctx" popovertarget="ctx-tripwire">Tripwire</button>. Sans chemin SHRINCS prévu dès le départ, Bob ne pourrait plus dépenser cette sortie. Tant que les deux chemins restent ouverts, une seule signature suffit : ajouter le chemin SHRINCS ne protège pas les fonds contre une personne capable de signer à la place de Bob sur le chemin P‑521. La proposition prévoit aussi des scripts hybrides qui exigent plusieurs signatures sur un même chemin. Pour voir comment on reconstitue une racine à partir de hachés voisins, reprendre <a class="int" href="../../../notes/lets-encrypt-mtc/">l’arbre à quatre feuilles de Let’s Encrypt</a>.</p>
 
 <h2>Pourquoi P‑521</h2>
 <ul>
@@ -101,7 +110,7 @@
 </ul>
 
 <h2>Pourquoi pas ML‑DSA</h2>
-<p>Les auteurs <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1#:~:text=Why%20not%20ML%2DDSA%20or%20other%20standardized%20post%2Dquantum%20cryptography">invoquent</a> la récente percée sur la cryptographie à base de réseaux et la jeunesse relative des schémas qui ne reposent pas sur le hachage.</p>
+<p>Les auteurs <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1#:~:text=Why%20not%20ML%2DDSA%20or%20other%20standardized%20post%2Dquantum%20cryptography">préfèrent s’en tenir au hachage</a> et réutiliser SHA‑256, que Bitcoin emploie déjà. Ce choix n’implique pas que <a class="int" href="../../../notes/nist-calendrier/">ML‑DSA soit cassé</a>.</p>
 
 <figure class="schema bars" style="--max: 7856" aria-labelledby="size-caption">
   <figcaption id="size-caption">Taille d’une signature, en octets</figcaption>
@@ -111,18 +120,14 @@
     <div style="--v: 5777"><dt>SHRINCS sans état, au plus</dt><dd>5 777</dd></div>
     <div style="--v: 7856"><dt>SLH‑DSA‑SHA2‑128s</dt><dd>7 856</dd></div>
   </dl>
-  <p class="note">Chaque octet de signature s’ajoute au poids de la transaction, donc à ses frais. La version avec état impose au portefeuille de ne jamais réutiliser un état, d’où l’option hybride avec P‑521.</p>
+  <p class="note">À tarif égal par unité de poids, une signature plus longue augmente les frais. Les valeurs comparent les signatures seules, pas les transactions entières. Pour obtenir les petites signatures SHRINCS avec état, le portefeuille doit conserver sa progression et ne jamais réutiliser un état, même après une restauration.</p>
 </figure>
+<p>Pour la décision de migrer, voir <a class="int" href="../../../notes/declaration-anthropic-openai/">ce qu’on ignore encore sur le coût d’une attaque classique</a> et <a class="int" href="../../../notes/secp256k1-temps-quantique/">le délai estimé dans un scénario quantique</a>.</p>
 <p class="origin">Source principale : <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1">Design for a Bitcoin cryptography upgrade</a></p>
 <!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
-<div id="ctx-ecdlp" popover role="group" aria-labelledby="ctx-ecdlp-t">
-  <p class="ctx-title" id="ctx-ecdlp-t">ECDLP</p>
-  <p>Logarithme discret sur courbe elliptique : retrouver <var>k</var> à partir du point <var>k</var>·<var>G</var>. La sécurité d’ECDSA, d’EdDSA et de Schnorr repose sur la difficulté de ce problème.</p>
-  <button type="button" class="close" popovertarget="ctx-ecdlp" popovertargetaction="hide" autofocus>Fermer</button>
-</div>
 <div id="ctx-p2mr" popover role="group" aria-labelledby="ctx-p2mr-t">
   <p class="ctx-title" id="ctx-p2mr-t">P2MR</p>
-  <p><i lang="en">Pay to Merkle Root</i> : une sortie qui engage la racine d’un arbre de scripts, comme Taproot, mais sans chemin de dépense par clé secp256k1. Taproot impose une clé secp256k1, d’où ce nouveau type.</p>
+  <p>Dans le <a class="ext" href="https://bips.dev/360/">BIP 360</a>, la sortie contient la racine d’un arbre de scripts. Pour dépenser, il faut révéler et satisfaire un script. Taproot offre en plus un chemin de dépense par signature secp256k1 qui ne révèle aucun script. La proposition SHRINCS reprend l’idée de retirer ce chemin direct.</p>
   <button type="button" class="close" popovertarget="ctx-p2mr" popovertargetaction="hide" autofocus>Fermer</button>
 </div>
 <div id="ctx-tripwire" popover role="group" aria-labelledby="ctx-tripwire-t">

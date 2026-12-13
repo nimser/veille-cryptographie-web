@@ -81,6 +81,8 @@
 <p class="tldr"><a class="ext" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/#:~:text=As%20of%20March%2015%2C%202027%2C%20Chrome%20intends%20to%20stop%20trusting">À partir du 15 mars 2027</a>, Chrome rejette les clés ECDSA P‑256 des autorités de certification dans les <button type="button" class="ctx" popovertarget="ctx-chaine">chaînes</button> qui remontent au <button type="button" class="ctx" popovertarget="ctx-root-store">Chrome Root Store</button>.</p>
 
 <!-- Schéma sans JavaScript : le CSS combine les trois boutons radio cochés avec :has() pour afficher un seul verdict. -->
+<p>La clé privée du serveur signe les messages de la négociation TLS. La clé privée de l’autorité signe le certificat qui lie le nom du site à sa clé publique. Renouveler la clé du serveur ne change pas celle de l’autorité : c’est la chaîne reçue par le navigateur qu’il faut contrôler.</p>
+
 <figure class="schema chain" aria-labelledby="chain-caption">
   <figcaption id="chain-caption">Une chaîne après le 15 mars 2027</figcaption>
   <fieldset>

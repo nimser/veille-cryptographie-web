@@ -258,7 +258,6 @@ button.ctx:hover { text-decoration-style: solid; }
 
 .schema legend { font-size: 0.85rem; color: var(--muted); }
 .schema input { accent-color: var(--accent); }
-.schema .toggle { margin-block: 0 0.6rem; }
 
 .tree, .tree ul {
   list-style: none;
@@ -287,21 +286,25 @@ button.ctx:hover { text-decoration-style: solid; }
 }
 
 .tree .node.root { border-color: var(--ink); }
-.tree .leaf { flex: 1 1 14rem; }
-.tree .sigs { display: block; border: 0; padding-inline-start: 0.6rem; font-size: 0.9rem; }
-.tree .sigs li::before { content: "· " / ""; }
-.leaf.pqc > .node { border-color: var(--ok); }
-.leaf.ecc > .node { border-color: var(--accent); }
-.leaf.ecc { transition: opacity 0.25s; }
-.when-off { display: none; color: var(--ok); font-size: 0.9rem; }
+.tree + .case-controls { margin-block-start: 0.8rem; }
+.case-results { padding-inline-start: 0.75rem; border-inline-start: 2px solid var(--accent); }
+.case-results p { margin-block: 0.5rem; }
+.cases .case-controls { display: none; }
 
-/* :has() : le style de la figure dépend d’un élément qu’elle contient, ici la case à cocher. */
-.schema:has(#tripwire-on:checked) .leaf.ecc :is(.node, .sigs) {
-  opacity: 0.45;
-  text-decoration: line-through;
+/* Sans :has(), les verdicts restent tous lisibles. */
+@supports selector(:has(input:checked)) {
+  .cases .case-controls { display: flex; }
+  .cases .case-results p { display: none; }
+  .cases:has([value=a]:checked) .case-a,
+  .cases:has([value=b]:checked) .case-b,
+  .cases:has([value=c]:checked) .case-c { display: block; }
+
+  .spending:has([value=a]:checked) .script-a,
+  .spending:has([value=c]:checked) .script-b { background: var(--ok-bg); border-color: var(--ok); }
+  .spending:has([value=b]:checked) .script-a { background: var(--bad-bg); border-color: var(--bad); }
+  .merkle.cases:has([value=b]:checked) .node.computed { background: var(--bad-bg); border-color: var(--bad); }
+  .merkle.cases:has([value=c]:checked) .node.root { background: var(--paper); color: var(--ink); border-style: dashed; }
 }
-
-.schema:has(#tripwire-on:checked) .when-off { display: block; }
 
 .bars dl { margin: 0; display: grid; gap: 0.4rem; }
 
@@ -405,22 +408,9 @@ button.ctx:hover { text-decoration-style: solid; }
 }
 
 .merkle .tree > li > ul > li > ul { border-inline-start-style: dotted; }
-.merkle .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; }
-.merkle .key::before { content: ""; display: inline-block; inline-size: 0.9em; block-size: 0.9em; margin-inline-end: 0.3em; border-radius: 0.15rem; vertical-align: -0.1em; }
-.merkle .key.proof::before { background: var(--ok-bg); border: 1px solid var(--ok); }
-.merkle .key.path::before { background: var(--path-bg); border: 1px solid var(--accent); }
-.merkle .key.known::before { background: var(--ink); }
+.merkle .node.proof { background: var(--ok-bg); border-color: var(--ok); }
+.merkle .node.computed { background: var(--path-bg); border-color: var(--accent); }
 .merkle .node.root { background: var(--ink); color: var(--card); }
-
-/* Arbre de Merkle : une paire de règles par feuille colore son chemin jusqu’à la racine. */
-.merkle:has([value=A]:checked) :is([data-node=A], [data-node=AB]) { background: var(--path-bg); border-color: var(--accent); }
-.merkle:has([value=A]:checked) :is([data-node=B], [data-node=CD]) { background: var(--ok-bg); border-color: var(--ok); }
-.merkle:has([value=B]:checked) :is([data-node=B], [data-node=AB]) { background: var(--path-bg); border-color: var(--accent); }
-.merkle:has([value=B]:checked) :is([data-node=A], [data-node=CD]) { background: var(--ok-bg); border-color: var(--ok); }
-.merkle:has([value=C]:checked) :is([data-node=C], [data-node=CD]) { background: var(--path-bg); border-color: var(--accent); }
-.merkle:has([value=C]:checked) :is([data-node=D], [data-node=AB]) { background: var(--ok-bg); border-color: var(--ok); }
-.merkle:has([value=D]:checked) :is([data-node=D], [data-node=CD]) { background: var(--path-bg); border-color: var(--accent); }
-.merkle:has([value=D]:checked) :is([data-node=C], [data-node=AB]) { background: var(--ok-bg); border-color: var(--ok); }
 
 /* Compteur CSS : les numéros des étapes sont dessinés en CSS, sans être écrits dans le HTML. */
 .steps ol {
