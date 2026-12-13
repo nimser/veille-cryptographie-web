@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>L’alerte américaine ne désigne pas d’algorithme cassé</title>
-  <meta name="description" content="Les agences accélèrent la migration post-quantique. Pour une équipe web, le premier travail consiste à identifier où et pourquoi elle utilise chaque clé.">
+  <meta name="description" content="Les agences accélèrent la migration post-quantique. Une équipe web peut commencer par distinguer les clés qui servent à établir une connexion de celles qui servent à signer un certificat.">
   <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
   <link rel="canonical" href="../../../notes/avis-cryptographie/">
   <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
@@ -69,12 +69,12 @@
     </header>
     <div class="note-body">
 <p class="tldr">Des entreprises américaines ont signalé des découvertes qui touchent des systèmes cryptographiques en service. Les trois agences <a class="ext" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">n’estiment pas la menace immédiate et généralisée</a> et ne nomment ni algorithme vulnérable ni clé compromise.</p>
-<h2>Trois textes, trois portées</h2>
+<h2>Ce que demandent les agences et les entreprises</h2>
 <ul><li>La déclaration commune rend le signalement public. Elle ne donne pas les détails nécessaires pour reproduire ou chiffrer le résultat.</li>
 <li>L’<a class="ext" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">avis technique de la NSA</a> demande aux responsables des systèmes de sécurité nationale américains d’accélérer dès maintenant leur migration. Ce n’est pas une date de retrait imposée à tous les sites web.</li>
-<li>Dans un <a class="ext" href="https://openai.com/index/joint-statement-post-quantum-cryptography/">texte distinct</a>, huit entreprises dont Apple, Cloudflare et OpenAI soutiennent cette migration. Ce n’est pas encore le <a class="int" href="../../../notes/declaration-anthropic-openai/">compte rendu des deux laboratoires du 5 décembre</a>.</li></ul>
+<li>Dans un <a class="ext" href="https://openai.com/index/joint-statement-post-quantum-cryptography/">texte distinct</a>, huit entreprises dont Apple, Cloudflare et OpenAI soutiennent cette migration. Le 5 décembre, <a class="int" href="../../../notes/declaration-anthropic-openai/">Anthropic et OpenAI expliquent ce qu’ils ont signalé aux agences</a>.</li></ul>
 <h2>Par où commencer sur un service web ?</h2>
-<p>Prendre une connexion HTTPS et distinguer deux opérations : comment le client et le serveur établissent leur secret de session, puis comment le client authentifie le serveur. Un échange de clés hybride ne remplace pas la signature du certificat. Noter pour chacune l’algorithme utilisé, qui le configure et quels clients doivent encore le prendre en charge.</p>
+<p>Sur une connexion HTTPS, comment le client et le serveur établissent-ils leur secret de session ? Et comment le client vérifie-t-il l’identité du serveur ? Un échange de clés hybride ne remplace pas la signature du certificat. Pour chaque opération, noter le nom de l’algorithme, où il se configure et quels clients en dépendent.</p>
 <p><a class="ext" href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Mozilla explique le 3 décembre</a> ne pas avoir reçu le détail des découvertes. Sa décision de privilégier P‑384 en l’absence d’échange hybride est une mesure de précaution, pas une démonstration contre Bitcoin.</p>
 <p>Le cours du bitcoin a <a class="ext" href="https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html">chuté dans les heures qui ont suivi l’alerte</a>. Cette réaction du marché ne prouve pas qu’une signature sur secp256k1 ait été falsifiée.</p>
 <p class="origin">Source principale : <a class="ext" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Déclaration commune de l’ONCD, de la NSA et de la CISA</a></p>
