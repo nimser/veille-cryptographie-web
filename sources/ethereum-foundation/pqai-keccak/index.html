@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</title>
+  <meta name="description" content="Le coût de preuve ne départage plus les fonctions de hachage. La marge de sécurité et l’existant décident.">
+  <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
+  <link rel="canonical" href="../../../notes/pqai-keccak/">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../../base.css">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../../sources/ethereum-foundation/">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../../notes/pqai-keccak/">Toutes</a></li>
+      <li><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../../sources/ethereum-foundation/pqai-keccak/" aria-current="true">Ethereum Foundation</a></li>
+      <li><a href="../../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes · Ethereum Foundation</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-bn254"><a href="../../../sources/ethereum-foundation/bn254/"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
+      <li style="--item: i-pqai-keccak"><a href="../../../sources/ethereum-foundation/pqai-keccak/" aria-current="page"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-11-24">24 nov.</time> · Ethereum Foundation</p>
+      <h1 style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr">La <a class="ext" href="https://blog.ethereum.org/2026/11/23/pqai-0">feuille de route PQAI</a> remplace les courbes elliptiques par des signatures fondées sur le hachage, pour les validateurs comme pour les comptes. La fonction retenue est <a class="ext" href="https://blog.ethereum.org/2026/11/24/pqai-1#:~:text=We%20recommend%20Keccak%2D256">Keccak‑256</a>.</p>
+
+<h2>Ce qui a changé</h2>
+<p>Prouver un haché standard coûtait trop cher, d’où les fonctions conçues pour les preuves comme <button type="button" class="ctx" popovertarget="ctx-poseidon">Poseidon</button>. Les <button type="button" class="ctx" popovertarget="ctx-snark-binaire">SNARK sur corps binaires</button> prouvent désormais plus de 500 000 hachés par seconde. La performance ne départage plus les candidats : la sécurité décide.</p>
+
+<figure class="schema bars" style="--max: 100" aria-labelledby="rounds-caption">
+  <figcaption id="rounds-caption">Part des <button type="button" class="ctx" popovertarget="ctx-tours">tours</button> déjà atteints par une attaque en collision</figcaption>
+  <dl>
+    <div style="--v: 54.7"><dt>SHA2‑256, collision pratique</dt><dd>35 / 64</dd></div>
+    <div style="--v: 59.4"><dt>SHA2‑256, meilleure attaque</dt><dd>38 / 64</dd></div>
+    <div style="--v: 20.8"><dt>Keccak‑256, collision pratique</dt><dd>5 / 24</dd></div>
+    <div style="--v: 25.0"><dt>Keccak‑256, meilleure attaque</dt><dd>6 / 24</dd></div>
+  </dl>
+  <p class="note">Les tours que personne ne sait attaquer forment la marge de sécurité : moins de la moitié pour SHA2‑256, les trois quarts pour Keccak‑256.</p>
+</figure>
+
+<table>
+  <caption>Les autres candidats écartés</caption>
+  <thead><tr><th scope="col">Fonction</th><th scope="col">Raison</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Poseidon, Poseidon2</th><td>Nouvelles attaques sur des versions à tours réduits</td></tr>
+    <tr><th scope="row">BLAKE3</th><td>Tours réduits de 10 à 7, peu de cryptanalyse, mode sans preuve de sécurité</td></tr>
+    <tr><th scope="row">BLAKE2</th><td>Moins de 10 attaques publiées, moins étudiée que SHA2 et Keccak</td></tr>
+    <tr><th scope="row">SHA2‑256</th><td>Marge plus faible et <button type="button" class="ctx" popovertarget="ctx-extension">extension de longueur</button></td></tr>
+  </tbody>
+</table>
+
+<h2>Pour les développeurs</h2>
+<ul>
+  <li>Couche d’exécution : aucun nouveau haché, la vérification réutilise Keccak‑256.</li>
+  <li>Couche de consensus : migrer à terme la merkleisation SSZ de SHA2‑256 vers Keccak‑256.</li>
+  <li>Keccak‑256 et SHA3‑256 ne diffèrent que par un octet de remplissage. <a class="ext" href="https://blog.ethereum.org/2026/11/24/pqai-1#:~:text=Not%20introducing%20SHA3%2D256%20alongside%20Keccak%2D256">Ne pas introduire SHA3‑256</a> évite les confusions entre les deux.</li>
+</ul>
+<p>Cette confusion existe déjà en JavaScript : <code>crypto.createHash("sha3-256")</code> de Node.js calcule SHA3‑256, pas le Keccak‑256 d’Ethereum. Il faut la fonction <code>keccak256</code> d’ethers ou de viem.</p>
+<p>Le même raisonnement conduit <a class="int" href="../../../notes/bitcoin-shrincs-p521/">Bitcoin vers SHRINCS</a>, fondé sur SHA‑256 qu’il utilise déjà.</p>
+<p class="origin">Source principale : <a class="ext" href="https://blog.ethereum.org/2026/11/24/pqai-1">PQAI #1 : One hash to rule them all</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-poseidon" popover role="group" aria-labelledby="ctx-poseidon-t">
+  <p class="ctx-title" id="ctx-poseidon-t">Poseidon</p>
+  <p>Fonction de hachage conçue pour être peu coûteuse à prouver dans un SNARK sur corps premier. En contrepartie, sa cryptanalyse est récente et produit encore de nouvelles attaques.</p>
+  <button type="button" class="close" popovertarget="ctx-poseidon" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-snark-binaire" popover role="group" aria-labelledby="ctx-snark-binaire-t">
+  <p class="ctx-title" id="ctx-snark-binaire-t">SNARK sur corps binaires</p>
+  <p>Systèmes de preuve comme Binius ou Flock qui travaillent sur des bits plutôt que sur de grands nombres premiers. Les opérations de Keccak ou de SHA‑2 s’y expriment à faible coût.</p>
+  <button type="button" class="close" popovertarget="ctx-snark-binaire" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-tours" popover role="group" aria-labelledby="ctx-tours-t">
+  <p class="ctx-title" id="ctx-tours-t">Tours</p>
+  <p>Une fonction de hachage répète une même transformation un nombre fixe de fois : 64 tours pour SHA2‑256, 24 pour Keccak‑256. Les cryptanalystes attaquent des versions réduites à quelques tours, puis progressent tour par tour.</p>
+  <button type="button" class="close" popovertarget="ctx-tours" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-extension" popover role="group" aria-labelledby="ctx-extension-t">
+  <p class="ctx-title" id="ctx-extension-t">Extension de longueur</p>
+  <p>Avec une construction Merkle‑Damgård comme SHA‑2, connaître H(m) permet de calculer H(m ‖ suffixe) sans connaître m. SHA2‑256 n’est donc pas un oracle aléatoire et les schémas qui l’utilisent doivent s’en protéger.</p>
+  <button type="button" class="close" popovertarget="ctx-extension" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <a rel="prev" href="../../../sources/ethereum-foundation/bn254/"><span>Plus récente</span> BN254 doit être considérée comme non sûre</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let’s Encrypt accélère ses certificats post-quantiques</title>
+  <meta name="description" content="Des Merkle Tree Certificates signés en ML‑DSA visés pour février 2027, et des clés ECDSA de 384 bits par défaut.">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../notes/lets-encrypt-mtc/" aria-current="true">Toutes</a></li>
+      <li><a href="../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-bitcoin-shrincs-p521"><a href="../../notes/bitcoin-shrincs-p521/"><time datetime="2026-12-07">7 déc.</time> <span class="toc-title" style="--vt: t-bitcoin-shrincs-p521">Bitcoin : un type de sortie avec SHRINCS et P‑521</span></a></li>
+      <li style="--item: i-bn254"><a href="../../notes/bn254/"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
+      <li style="--item: i-declaration-anthropic-openai"><a href="../../notes/declaration-anthropic-openai/"><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
+      <li style="--item: i-chrome-p256"><a href="../../notes/chrome-p256/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-chrome-p256">Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</span></a></li>
+      <li style="--item: i-lets-encrypt-mtc"><a href="../../notes/lets-encrypt-mtc/" aria-current="page"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-lets-encrypt-mtc">Let’s Encrypt accélère ses certificats post-quantiques</span></a></li>
+      <li style="--item: i-openssh-p384"><a href="../../notes/openssh-p384/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-openssh-p384">OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</span></a></li>
+      <li style="--item: i-nist-calendrier"><a href="../../notes/nist-calendrier/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-nist-calendrier">Le NIST annonce un calendrier de retrait plus agressif</span></a></li>
+      <li style="--item: i-cloudflare-2027"><a href="../../notes/cloudflare-2027/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-cloudflare-2027">Cloudflare avance sa migration complète de 2029 à 2027</span></a></li>
+      <li style="--item: i-pqai-keccak"><a href="../../notes/pqai-keccak/"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-03">3 déc.</time> · Let’s Encrypt</p>
+      <h1 style="--vt: t-lets-encrypt-mtc">Let’s Encrypt accélère ses certificats post-quantiques</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr">Let’s Encrypt <a class="ext" href="https://letsencrypt.org/2026/12/03/crypto-algorithms#:~:text=we%20are%20aiming%20to%20make%20MTCs%20generally%20available">vise début février 2027</a> pour proposer des <button type="button" class="ctx" popovertarget="ctx-mtc">Merkle Tree Certificates</button> avec <button type="button" class="ctx" popovertarget="ctx-mldsa">ML‑DSA</button>, sans calendrier ferme.</p>
+
+<!-- Schéma sans JavaScript : le CSS lit la feuille cochée avec :has() et colore les nœuds repérés par data-node. -->
+<figure class="schema merkle" aria-labelledby="merkle-caption">
+  <figcaption id="merkle-caption">Preuve d’inclusion dans un sous-arbre de référence</figcaption>
+  <fieldset>
+    <legend>Certificat à vérifier</legend>
+    <label><input type="radio" name="feuille" value="A"> A</label>
+    <label><input type="radio" name="feuille" value="B"> B</label>
+    <label><input type="radio" name="feuille" value="C" checked> C</label>
+    <label><input type="radio" name="feuille" value="D"> D</label>
+  </fieldset>
+  <ul class="tree">
+    <li><span class="node root">Sous-arbre signé par l’autorité</span>
+      <ul>
+        <li><span class="node" data-node="AB">H(A, B)</span>
+          <ul><li><span class="node" data-node="A">A</span></li><li><span class="node" data-node="B">B</span></li></ul></li>
+        <li><span class="node" data-node="CD">H(C, D)</span>
+          <ul><li><span class="node" data-node="C">C</span></li><li><span class="node" data-node="D">D</span></li></ul></li>
+      </ul>
+    </li>
+  </ul>
+  <p class="legend"><span class="key path">hachés recalculés</span> <span class="key proof">hachés fournis par le certificat</span> <span class="key known">racine déjà connue du navigateur</span></p>
+</figure>
+<p>Le navigateur recalcule la racine à partir du certificat et des hachés voisins. Le certificat n’embarque donc aucune signature ML‑DSA.</p>
+
+<h2>Pour les clients ACME</h2>
+<p>Let’s Encrypt <a class="ext" href="https://letsencrypt.org/2026/12/03/crypto-algorithms#:~:text=We%20recommend%20that%20all%20ACME%20client%20developers%20implement%20support%20for%20MTCs">recommande</a> aux développeurs de clients <button type="button" class="ctx" popovertarget="ctx-acme">ACME</button> :</p>
+<ul>
+  <li>de prendre en charge les <a class="ext" href="https://www.ietf.org/archive/id/draft-ietf-acme-profiles-03.html">profils de certificat</a></li>
+  <li>d’accepter ML‑DSA comme algorithme</li>
+  <li>de savoir récupérer des <a class="ext" href="https://www.ietf.org/archive/id/draft-ietf-plants-merkle-tree-certs-09.html#name-acme-extensions">certificats relatifs à un sous-arbre de référence</a></li>
+</ul>
+
+<h2>Tailles de clés</h2>
+<table>
+  <caption>Clés de Let’s Encrypt et recommandations aux clients</caption>
+  <thead><tr><th scope="col">Type</th><th scope="col">Racines</th><th scope="col">Intermédiaires</th><th scope="col">À demander par défaut</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ECDSA</th><td>384 bits</td><td>384 bits</td><td><a class="ext" href="https://letsencrypt.org/2026/12/03/crypto-algorithms#:~:text=default%20to%20requesting%20384%20bit%20certificates">384 bits</a></td></tr>
+    <tr><th scope="row">RSA</th><td>4096 bits</td><td>2048 bits, 3072 ou 4096 envisagés</td><td>3072 bits</td></tr>
+  </tbody>
+</table>
+<p>Les autorités de Let’s Encrypt ne sont donc pas concernées par <a class="int" href="../../notes/chrome-p256/">la mesure de Chrome sur P‑256</a>.</p>
+
+<h2>Demander une clé P‑384</h2>
+<table>
+  <caption>Réglage selon le client ACME</caption>
+  <thead><tr><th scope="col">Client</th><th scope="col">Réglage</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Certbot</th><td><a class="ext" href="https://github.com/certbot/certbot/blob/main/certbot/CHANGELOG.md#:~:text=The%20default%20ECDSA%20curve%20type%20is%20now">P‑384 par défaut depuis la version 5.11.0</a>, publiée le 8 décembre</td></tr>
+    <tr><th scope="row">acme.sh</th><td><a class="ext" href="https://github.com/acmesh-official/acme.sh#readme#:~:text=secp384r1">P‑384 par défaut</a>, ou <code>--keylength ec-384</code></td></tr>
+    <tr><th scope="row">Caddy</th><td>Option globale <code>key_type p384</code></td></tr>
+  </tbody>
+</table>
+<p>Avec Certbot, un certificat émis avec <code>--reuse-key</code> garde sa clé P‑256 au renouvellement. Si tous vos certificats utilisent cette option, Certbot indique comment les migrer en une fois :</p>
+<pre><code>certbot renew --force-renewal --reuse-key --new-key --elliptic-curve secp384r1</code></pre>
+<p class="origin">Source principale : <a class="ext" href="https://letsencrypt.org/2026/12/03/crypto-algorithms">Cryptographic Algorithm Plans and Recommendations</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-mtc" popover role="group" aria-labelledby="ctx-mtc-t">
+  <p class="ctx-title" id="ctx-mtc-t">Merkle Tree Certificates</p>
+  <p>L’autorité inscrit les certificats dans un arbre de Merkle et signe périodiquement des sous-arbres de référence. Un certificat relatif à l’un d’eux porte une preuve d’inclusion au lieu d’une signature, ce qui compense la taille des signatures post-quantiques.</p>
+  <button type="button" class="close" popovertarget="ctx-mtc" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-mldsa" popover role="group" aria-labelledby="ctx-mldsa-t">
+  <p class="ctx-title" id="ctx-mldsa-t">ML‑DSA</p>
+  <p>Signature post-quantique normalisée dans FIPS 204, fondée sur les réseaux euclidiens. Une signature ML‑DSA‑44 fait 2 420 octets, contre 64 pour ECDSA P‑256.</p>
+  <button type="button" class="close" popovertarget="ctx-mldsa" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-acme" popover role="group" aria-labelledby="ctx-acme-t">
+  <p class="ctx-title" id="ctx-acme-t">ACME</p>
+  <p>Protocole d’émission automatique de certificats (RFC 8555), utilisé par Let’s Encrypt et implémenté par Certbot, acme.sh, Caddy ou Traefik.</p>
+  <button type="button" class="close" popovertarget="ctx-acme" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <a rel="prev" href="../../notes/chrome-p256/"><span>Plus récente</span> Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</a>
+    <a rel="next" href="../../notes/openssh-p384/"><span>Plus ancienne</span> OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

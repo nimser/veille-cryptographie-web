@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</title>
+  <meta name="description" content="Chrome contrôle la clé des autorités de la chaîne. Une clé de site P‑256 reste acceptée, et les PKI privées ne sont pas visées.">
+  <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
+  <link rel="canonical" href="../../../notes/chrome-p256/">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../../base.css">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../../sources/chrome-security/">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../../notes/chrome-p256/">Toutes</a></li>
+      <li><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../../sources/chrome-security/chrome-p256/" aria-current="true">Chrome Security</a></li>
+      <li><a href="../../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes · Chrome Security</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-chrome-p256"><a href="../../../sources/chrome-security/chrome-p256/" aria-current="page"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-chrome-p256">Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-03">3 déc.</time> · Chrome Security</p>
+      <h1 style="--vt: t-chrome-p256">Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr"><a class="ext" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/#:~:text=As%20of%20March%2015%2C%202027%2C%20Chrome%20intends%20to%20stop%20trusting">À partir du 15 mars 2027</a>, Chrome rejette les clés ECDSA P‑256 des autorités de certification dans les <button type="button" class="ctx" popovertarget="ctx-chaine">chaînes</button> qui remontent au <button type="button" class="ctx" popovertarget="ctx-root-store">Chrome Root Store</button>.</p>
+
+<!-- Schéma sans JavaScript : le CSS combine les trois boutons radio cochés avec :has() pour afficher un seul verdict. -->
+<figure class="schema chain" aria-labelledby="chain-caption">
+  <figcaption id="chain-caption">Une chaîne après le 15 mars 2027</figcaption>
+  <fieldset>
+    <legend>Racine</legend>
+    <label><input type="radio" name="racine" value="publique" checked> Chrome Root Store</label>
+    <label><input type="radio" name="racine" value="privee"> PKI privée approuvée localement</label>
+  </fieldset>
+  <fieldset>
+    <legend>Clé de l’autorité intermédiaire</legend>
+    <label><input type="radio" name="autorite" value="ca-p256" checked> ECDSA P‑256</label>
+    <label><input type="radio" name="autorite" value="ca-autre"> P‑384 ou RSA</label>
+  </fieldset>
+  <fieldset>
+    <legend>Clé du certificat du site</legend>
+    <label><input type="radio" name="site" value="site-p256" checked> ECDSA P‑256</label>
+    <label><input type="radio" name="site" value="site-autre"> P‑384 ou RSA</label>
+  </fieldset>
+  <ol class="links">
+    <li class="link-root">Racine</li>
+    <li class="link-ca">Autorité intermédiaire</li>
+    <li class="link-leaf">Certificat du site</li>
+  </ol>
+  <ul class="verdicts">
+    <li class="v-block">Autorité P‑256 sous une racine publique : page d’avertissement plein écran, quelle que soit la clé du site.</li>
+    <li class="v-warn">Chaîne acceptée. Chrome recommande de migrer aussi la clé P‑256 du serveur.</li>
+    <li class="v-ok">Chaîne acceptée.</li>
+    <li class="v-private">PKI privée : hors du champ de cette mesure.</li>
+  </ul>
+</figure>
+
+<h2>Vérifier sa chaîne</h2>
+<pre><code>openssl s_client -connect letsencrypt.org:443 -showcerts &lt;/dev/null \
+  | grep -E '^ *[0-9] s:|a:PKEY'</code></pre>
+<p>Avec OpenSSL 3, chaque certificat a une ligne <code>a:PKEY</code>. La sortie commence ainsi :</p>
+<pre><code> 0 s:CN = letsencrypt.org
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA384
+ 1 s:C = US, O = Let's Encrypt, CN = YE1
+   a:PKEY: id-ecPublicKey, 384 (bit); sigalg: ecdsa-with-SHA384</code></pre>
+<p>Le certificat <code>0</code> est celui du site, les suivants ceux des autorités. Aucune autorité ne doit afficher <code>id-ecPublicKey, 256 (bit)</code>. Ici, la clé du site est en P‑256 mais l’autorité YE1 est en P‑384 : la chaîne reste acceptée.</p>
+<p>Si une autorité est en P‑256, il faut un nouveau certificat émis par une autorité sans clé P‑256, <a class="ext" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/#:~:text=ideally%20one%20that%20is">idéalement conforme</a> <button type="button" class="ctx" popovertarget="ctx-cnsa">CNSA 1.0</button>. L’hébergeur ou l’autorité le fournit.</p>
+
+<h2>Précision du 11 décembre</h2>
+<p>La mesure <a class="ext" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/#:~:text=affects%20only%20certificates%20that%20chain%20to%20a%20root%20included">ne concerne que les chaînes rattachées au Chrome Root Store</a>. Les racines et autorités P‑256 des PKI privées approuvées localement restent acceptées.</p>
+
+<h2>Et ensuite</h2>
+<p>Chrome recommande l’échange de clés <button type="button" class="ctx" popovertarget="ctx-hybride">hybride</button> X25519MLKEM768 et prépare la prise en charge des <a class="int" href="../../../notes/lets-encrypt-mtc/">Merkle Tree Certificates</a> début 2027.</p>
+<p class="origin">Source principale : <a class="ext" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Keeping HTTPS Connections Safe in Chrome</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-chaine" popover role="group" aria-labelledby="ctx-chaine-t">
+  <p class="ctx-title" id="ctx-chaine-t">Chaîne de certification</p>
+  <p>Le certificat du site est signé par une autorité intermédiaire, elle-même signée par une racine. Le navigateur vérifie chaque signature jusqu’à une racine de confiance.</p>
+  <button type="button" class="close" popovertarget="ctx-chaine" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-root-store" popover role="group" aria-labelledby="ctx-root-store-t">
+  <p class="ctx-title" id="ctx-root-store-t">Chrome Root Store</p>
+  <p>Liste des racines auxquelles Chrome fait confiance par défaut, gérée par Google plutôt que par le système d’exploitation.</p>
+  <button type="button" class="close" popovertarget="ctx-root-store" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-cnsa" popover role="group" aria-labelledby="ctx-cnsa-t">
+  <p class="ctx-title" id="ctx-cnsa-t">CNSA 1.0</p>
+  <p>Suite d’algorithmes définie par la NSA pour les systèmes de sécurité nationale américains : ECDSA et ECDH sur P‑384, RSA 3072 bits au minimum, AES‑256 et SHA‑384.</p>
+  <button type="button" class="close" popovertarget="ctx-cnsa" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-hybride" popover role="group" aria-labelledby="ctx-hybride-t">
+  <p class="ctx-title" id="ctx-hybride-t">Échange de clés hybride</p>
+  <p>Combine un échange classique (X25519 ou ECDH) et un KEM post-quantique (ML‑KEM). Le secret de session dérive des deux : il reste sûr tant que l’un des deux mécanismes tient.</p>
+  <button type="button" class="close" popovertarget="ctx-hybride" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <span></span>
+  </nav>
+</main>
+</div>
+</body>
+</html>

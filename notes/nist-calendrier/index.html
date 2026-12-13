@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le NIST annonce un calendrier de retrait plus agressif</title>
+  <meta name="description" content="Les normes post-quantiques restent sûres. Les échéances de 2030 et 2035 pour RSA et les courbes elliptiques vont être resserrées.">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../notes/nist-calendrier/" aria-current="true">Toutes</a></li>
+      <li><a href="../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-bitcoin-shrincs-p521"><a href="../../notes/bitcoin-shrincs-p521/"><time datetime="2026-12-07">7 déc.</time> <span class="toc-title" style="--vt: t-bitcoin-shrincs-p521">Bitcoin : un type de sortie avec SHRINCS et P‑521</span></a></li>
+      <li style="--item: i-bn254"><a href="../../notes/bn254/"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
+      <li style="--item: i-declaration-anthropic-openai"><a href="../../notes/declaration-anthropic-openai/"><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
+      <li style="--item: i-chrome-p256"><a href="../../notes/chrome-p256/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-chrome-p256">Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</span></a></li>
+      <li style="--item: i-lets-encrypt-mtc"><a href="../../notes/lets-encrypt-mtc/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-lets-encrypt-mtc">Let’s Encrypt accélère ses certificats post-quantiques</span></a></li>
+      <li style="--item: i-openssh-p384"><a href="../../notes/openssh-p384/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-openssh-p384">OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</span></a></li>
+      <li style="--item: i-nist-calendrier"><a href="../../notes/nist-calendrier/" aria-current="page"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-nist-calendrier">Le NIST annonce un calendrier de retrait plus agressif</span></a></li>
+      <li style="--item: i-cloudflare-2027"><a href="../../notes/cloudflare-2027/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-cloudflare-2027">Cloudflare avance sa migration complète de 2029 à 2027</span></a></li>
+      <li style="--item: i-pqai-keccak"><a href="../../notes/pqai-keccak/"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-03">3 déc.</time> · NIST</p>
+      <h1 style="--vt: t-nist-calendrier">Le NIST annonce un calendrier de retrait plus agressif</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr">Après avoir évalué les résultats d’Anthropic, le NIST <a class="ext" href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security#:~:text=remains%20confident%20in%20the%20security%20of%20our%20post%2Dquantum%20cryptography%20standards">reste confiant dans ses normes post-quantiques</a> et <a class="ext" href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security#:~:text=will%20soon%20release%20a%20revised%20and%20more%20aggressive%20deprecation%20timeline">publiera bientôt un calendrier de retrait plus agressif</a> pour les algorithmes <button type="button" class="ctx" popovertarget="ctx-vulnerable">vulnérables au quantique</button>.</p>
+
+<figure class="schema timeline" aria-labelledby="nist-caption">
+  <figcaption id="nist-caption">Le calendrier en vigueur et ce qui va changer</figcaption>
+  <ol>
+    <li><strong>Août 2024</strong> Normes FIPS 203, 204 et 205 publiées</li>
+    <li><strong>Octobre 2026</strong> <a class="ext" href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a> fixe les deux échéances suivantes</li>
+    <li><strong>3 décembre 2026</strong> Le NIST annonce un calendrier plus agressif, sans dates</li>
+    <li class="revise"><strong>Après 2030</strong> RSA, ECDSA, EdDSA et ECDH <button type="button" class="ctx" popovertarget="ctx-statuts">dépréciés</button>, à toutes les tailles de clé</li>
+    <li class="revise"><strong>Après 2035</strong> Les mêmes algorithmes interdits dans les normes du NIST</li>
+  </ol>
+  <p class="note">Les deux dernières dates, en pointillés, sont celles que le NIST va avancer.</p>
+</figure>
+
+<h2>Deux demandes</h2>
+<ol>
+  <li>Accélérer fortement la transition prévue vers la cryptographie post-quantique, en commençant par les applications critiques et à haut risque.</li>
+  <li>Réévaluer, avec la communauté, la durée pendant laquelle les algorithmes vulnérables resteront suffisants.</li>
+</ol>
+
+<h2>Les normes de remplacement</h2>
+<table>
+  <caption>Normes post-quantiques du NIST publiées en 2024</caption>
+  <thead><tr><th scope="col">Norme</th><th scope="col">Algorithme</th><th scope="col">Usage</th><th scope="col">Fondé sur</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">FIPS 203</th><td>ML‑KEM</td><td>Établissement de clés</td><td>Réseaux euclidiens</td></tr>
+    <tr><th scope="row">FIPS 204</th><td>ML‑DSA</td><td>Signature</td><td>Réseaux euclidiens</td></tr>
+    <tr><th scope="row">FIPS 205</th><td>SLH‑DSA</td><td>Signature</td><td>Fonctions de hachage</td></tr>
+  </tbody>
+</table>
+<p><a class="int" href="../../notes/bitcoin-shrincs-p521/">Bitcoin</a> et <a class="int" href="../../notes/pqai-keccak/">Ethereum</a> privilégient malgré tout le hachage pour leurs signatures, par prudence envers les réseaux euclidiens.</p>
+<p class="origin">Source principale : <a class="ext" href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST statement on implications of recent research</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-vulnerable" popover role="group" aria-labelledby="ctx-vulnerable-t">
+  <p class="ctx-title" id="ctx-vulnerable-t">Algorithmes vulnérables au quantique</p>
+  <p>RSA, Diffie‑Hellman et toute la cryptographie sur courbes elliptiques (ECDSA, EdDSA, ECDH). L’algorithme de Shor résout efficacement la factorisation et le logarithme discret.</p>
+  <button type="button" class="close" popovertarget="ctx-vulnerable" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-statuts" popover role="group" aria-labelledby="ctx-statuts-t">
+  <p class="ctx-title" id="ctx-statuts-t">Déprécié, interdit</p>
+  <p>Un algorithme déprécié reste permis, mais celui qui l’utilise accepte un risque. Un algorithme interdit n’est plus permis par les normes et guides du NIST.</p>
+  <button type="button" class="close" popovertarget="ctx-statuts" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <a rel="prev" href="../../notes/openssh-p384/"><span>Plus récente</span> OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</a>
+    <a rel="next" href="../../notes/cloudflare-2027/"><span>Plus ancienne</span> Cloudflare avance sa migration complète de 2029 à 2027</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

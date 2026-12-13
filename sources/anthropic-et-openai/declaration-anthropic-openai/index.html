@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deux laboratoires d’IA signalent des faiblesses cryptographiques</title>
+  <meta name="description" content="La déclaration ne nomme aucune courbe. Les consignes de la NSA écartent P‑256 et Ed25519 sans les citer.">
+  <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
+  <link rel="canonical" href="../../../notes/declaration-anthropic-openai/">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../../base.css">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../../sources/anthropic-et-openai/">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../../notes/declaration-anthropic-openai/">Toutes</a></li>
+      <li><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/" aria-current="true">Anthropic et OpenAI</a></li>
+      <li><a href="../../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes · Anthropic et OpenAI</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-declaration-anthropic-openai"><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/" aria-current="page"><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-05">5 déc.</time> · Anthropic et OpenAI</p>
+      <h1 style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr">En testant des modèles non publiés, des chercheurs des deux laboratoires ont <a class="ext" href="https://www.anthropic.com/news/joint-statement-cryptography#:~:text=found%20weaknesses%20in%20some%20of%20the%20cryptography%20that%20protects%20the%20internet">trouvé séparément des faiblesses</a> dans une partie de la cryptographie qui protège Internet.</p>
+
+<h2>Ce que dit la déclaration</h2>
+<ul>
+  <li>Les faiblesses tiennent aux mathématiques sous-jacentes et ont toujours existé.</li>
+  <li>Elles <a class="ext" href="https://www.anthropic.com/news/joint-statement-cryptography#:~:text=These%20findings%20do%20not%20affect">ne touchent pas les normes post-quantiques du NIST</a>.</li>
+  <li>Le gouvernement américain les a reçues et y fait référence dans sa <button type="button" class="ctx" popovertarget="ctx-oncd">déclaration du 2 décembre</button>.</li>
+  <li>Les deux entreprises avancent la migration de leurs propres systèmes au premier semestre 2027.</li>
+  <li>Les méthodes et les dates des découvertes <a class="ext" href="https://www.anthropic.com/news/joint-statement-cryptography#:~:text=are%20not%20publishing%20our%20methods">ne sont pas publiées</a>.</li>
+</ul>
+
+<h2>Ce que l’avis de la NSA laisse lire</h2>
+<p>L’<a class="ext" href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">avis technique de la NSA</a> demande d’inventorier les algorithmes absents de ses suites CNSA, dont « les courbes elliptiques autres que P‑384 ou P‑521 pour ECDH ou ECDSA » et EdDSA. Il cite RSA 3072 et P‑384 comme base pour les nouvelles racines de confiance et ne vise pas RSA. <a class="ext" href="https://words.filippo.io/nsa-advisory/#:~:text=256%2Dbit%20elliptic%20curves%20(P%2D256%20and%20Curve25519%2FX25519%2FEd25519)%20are%20likely%20broken">Filippo Valsorda en conclut</a> que les courbes de 256 bits sont probablement plus faibles que prévu.</p>
+<p><a class="ext" href="https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/#:~:text=based%20largely%20on%20speculation%20and%20guesswork">Neil Madden rappelle</a> qu’aucun résultat n’est publié. Il relaie une hypothèse d’Alfred Menezes : une attaque en racine cubique de la taille du groupe, là où la meilleure attaque connue est en racine carrée.</p>
+
+<!-- Schéma sans JavaScript : le CSS lit le bouton radio coché avec :has() et change --v, donc la longueur des barres. -->
+<figure class="schema bars levels" style="--max: 260; --mark: 128" aria-labelledby="levels-caption">
+  <figcaption id="levels-caption"><button type="button" class="ctx" popovertarget="ctx-bits">Bits de sécurité</button> selon la meilleure attaque</figcaption>
+  <fieldset>
+    <legend>Attaque sur le logarithme discret</legend>
+    <label><input type="radio" name="attaque" value="sqrt" checked> Racine carrée, connue depuis des décennies</label>
+    <label><input type="radio" name="attaque" value="cbrt"> Racine cubique, hypothèse non confirmée</label>
+  </fieldset>
+  <dl>
+    <div style="--sqrt: 128; --cbrt: 85"><dt>Courbes de 256 bits : P‑256, secp256k1, X25519, Ed25519</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>128 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>85 bits</span></dd></div>
+    <div style="--sqrt: 192; --cbrt: 128"><dt>P‑384</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>192 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>128 bits</span></dd></div>
+    <div style="--sqrt: 260; --cbrt: 173"><dt>P‑521</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>260 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>173 bits</span></dd></div>
+    <div style="--sqrt: 80; --cbrt: 80"><dt>RSA‑1024, pour comparaison</dt><dd><span class="v-sqrt"><span class="lbl">racine carrée : </span>80 bits</span> <span class="v-cbrt"><span class="lbl">racine cubique : </span>80 bits</span></dd></div>
+  </dl>
+  <p class="note">Le trait vertical marque 128 bits, le niveau visé pour les courbes de 256 bits. Chaque bit perdu divise par deux le travail de l’attaquant : 85 bits au lieu de 128, c’est 2<sup>43</sup> fois moins de calcul, environ 9 000 milliards.</p>
+</figure>
+<p>Dans cette hypothèse, P‑384 garderait les 128 bits que P‑256 offrait. C’est ce qui en fait une solution provisoire avant ML‑DSA et ML‑KEM.</p>
+
+<h2>À faire</h2>
+<p><a class="ext" href="https://words.filippo.io/nsa-advisory/#:~:text=In%20short%3A%20get%20your%20TLS%20connections%20to%20X25519MLKEM768">Filippo Valsorda résume</a> les priorités :</p>
+<ul>
+  <li>TLS : passer à l’échange de clés <button type="button" class="ctx" popovertarget="ctx-hybride">hybride</button> X25519MLKEM768.</li>
+  <li>PKI privée : ML‑DSA, ou RSA 3072 et P‑384 si ML‑DSA n’est pas disponible.</li>
+  <li>Certificats publics : se préparer à les renouveler et mettre à jour la pile TLS et le client ACME.</li>
+  <li>SSH : passer à <a class="int" href="../../../notes/openssh-p384/">OpenSSH 10.6 et à des clés ssh-mldsa44-ed25519</a>.</li>
+</ul>
+
+<h2>Les mesures publiées autour</h2>
+<ol class="related">
+  <li><a class="int" href="../../../notes/chrome-p256/">Chrome fixe une échéance pour les autorités P‑256</a></li>
+  <li><a class="int" href="../../../notes/openssh-p384/">OpenSSH change le type de clé par défaut</a></li>
+  <li><a class="int" href="../../../notes/lets-encrypt-mtc/">Let’s Encrypt accélère ses certificats post-quantiques</a></li>
+  <li><a class="int" href="../../../notes/cloudflare-2027/">Cloudflare avance sa migration à 2027</a></li>
+  <li><a class="int" href="../../../notes/nist-calendrier/">Le NIST annonce un calendrier de retrait plus agressif</a></li>
+</ol>
+<p class="origin">Source principale : <a class="ext" href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement from Anthropic and OpenAI</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-oncd" popover role="group" aria-labelledby="ctx-oncd-t">
+  <p class="ctx-title" id="ctx-oncd-t">Déclaration du 2 décembre</p>
+  <p>Texte commun de l’ONCD, de la NSA et de la CISA. Il estime que les avancées « <span lang="en">do not present an immediate and widespread threat</span> » mais demande d’accélérer le passage au post-quantique.</p>
+  <button type="button" class="close" popovertarget="ctx-oncd" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-bits" popover role="group" aria-labelledby="ctx-bits-t">
+  <p class="ctx-title" id="ctx-bits-t">Bits de sécurité</p>
+  <p>Une sécurité de <var>n</var> bits signifie qu’il faut de l’ordre de 2<sup><var>n</var></sup> opérations pour retrouver la clé. Sur une courbe dont le groupe compte environ 2<sup>256</sup> éléments, l’attaque générique en racine carrée demande 2<sup>128</sup> opérations.</p>
+  <button type="button" class="close" popovertarget="ctx-bits" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-hybride" popover role="group" aria-labelledby="ctx-hybride-t">
+  <p class="ctx-title" id="ctx-hybride-t">Échange de clés hybride</p>
+  <p>Combine un échange classique (X25519 ou ECDH) et un KEM post-quantique (ML‑KEM). Le secret de session dérive des deux : il reste sûr tant que l’un des deux mécanismes tient.</p>
+  <button type="button" class="close" popovertarget="ctx-hybride" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <span></span>
+  </nav>
+</main>
+</div>
+</body>
+</html>

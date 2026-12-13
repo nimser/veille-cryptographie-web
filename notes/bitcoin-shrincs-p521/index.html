@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin : un type de sortie avec SHRINCS et P‑521</title>
+  <meta name="description" content="Onze développeurs proposent une signature par hachage pour le long terme, avec P‑521 pour la transition.">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../notes/bitcoin-shrincs-p521/" aria-current="true">Toutes</a></li>
+      <li><a href="../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-bitcoin-shrincs-p521"><a href="../../notes/bitcoin-shrincs-p521/" aria-current="page"><time datetime="2026-12-07">7 déc.</time> <span class="toc-title" style="--vt: t-bitcoin-shrincs-p521">Bitcoin : un type de sortie avec SHRINCS et P‑521</span></a></li>
+      <li style="--item: i-bn254"><a href="../../notes/bn254/"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
+      <li style="--item: i-declaration-anthropic-openai"><a href="../../notes/declaration-anthropic-openai/"><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
+      <li style="--item: i-chrome-p256"><a href="../../notes/chrome-p256/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-chrome-p256">Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</span></a></li>
+      <li style="--item: i-lets-encrypt-mtc"><a href="../../notes/lets-encrypt-mtc/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-lets-encrypt-mtc">Let’s Encrypt accélère ses certificats post-quantiques</span></a></li>
+      <li style="--item: i-openssh-p384"><a href="../../notes/openssh-p384/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-openssh-p384">OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</span></a></li>
+      <li style="--item: i-nist-calendrier"><a href="../../notes/nist-calendrier/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-nist-calendrier">Le NIST annonce un calendrier de retrait plus agressif</span></a></li>
+      <li style="--item: i-cloudflare-2027"><a href="../../notes/cloudflare-2027/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-cloudflare-2027">Cloudflare avance sa migration complète de 2029 à 2027</span></a></li>
+      <li style="--item: i-pqai-keccak"><a href="../../notes/pqai-keccak/"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-07">7 déc.</time> · Delving Bitcoin</p>
+      <h1 style="--vt: t-bitcoin-shrincs-p521">Bitcoin : un type de sortie avec SHRINCS et P‑521</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr">La confiance dans l’<button type="button" class="ctx" popovertarget="ctx-ecdlp">ECDLP</button> de secp256k1 s’érode. Les auteurs <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1#:~:text=Thus%2C%20we%20propose%20a%20Merkle%20tree%20of%20Tapscript">proposent une sortie</a> dont la signature de long terme repose uniquement sur SHA‑256.</p>
+
+<h2>Structure proposée</h2>
+<p>Une sortie de type <button type="button" class="ctx" popovertarget="ctx-p2mr">P2MR</button> engage la racine d’un arbre de scripts, avec deux versions de feuilles.</p>
+<!-- Schéma sans JavaScript : quand la case est cochée, le CSS barre les feuilles ECC avec :has(). -->
+<figure class="schema" aria-labelledby="leaf-caption">
+  <figcaption id="leaf-caption">Arbre de scripts d’une sortie</figcaption>
+  <p class="toggle"><input type="checkbox" id="tripwire-on"> <label for="tripwire-on">Désactiver les feuilles ECC</label></p>
+  <ul class="tree">
+    <li><span class="node root">Racine engagée dans la sortie</span>
+      <ul>
+        <li class="leaf pqc"><span class="node">Feuille PQC</span>
+          <ul class="sigs"><li>SHRINCS</li><li>SHRINCS + P‑521</li><li>SHRINCS + P‑521 + secp256k1</li></ul></li>
+        <li class="leaf ecc"><span class="node">Feuille ECC</span>
+          <ul class="sigs"><li>P‑521</li><li>P‑521 + secp256k1</li></ul>
+          <p class="when-off">Si elle est désactivée, les fonds restent dépensables par la feuille SHRINCS.</p></li>
+      </ul>
+    </li>
+  </ul>
+</figure>
+<p>La désactivation passerait par un soft fork ou par le <button type="button" class="ctx" popovertarget="ctx-tripwire">Tripwire</button>. Un portefeuille doit donc toujours prévoir un chemin <button type="button" class="ctx" popovertarget="ctx-shrincs">SHRINCS</button>. Les variantes hybrides avec secp256k1 ont été ajoutées le 8 décembre.</p>
+
+<h2>Pourquoi P‑521</h2>
+<ul>
+  <li>C’est la plus grande courbe standardisée sur un corps premier.</li>
+  <li>L’origine de ses paramètres est désormais connue, <a class="ext" href="https://www.anthropic.com/research/ecdsa-curve-origins#:~:text=In%20under%20half%20an%20hour">depuis qu’Anthropic a retrouvé ses graines</a>.</li>
+  <li>Elle conserve les petites signatures et la dérivation homomorphe des clés, celle des xpub de BIP32.</li>
+  <li>Elle reste <button type="button" class="ctx" popovertarget="ctx-p521-pq">vulnérable à un ordinateur quantique</button>.</li>
+</ul>
+
+<h2>Pourquoi pas ML‑DSA</h2>
+<p>Les auteurs <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1#:~:text=Why%20not%20ML%2DDSA%20or%20other%20standardized%20post%2Dquantum%20cryptography">invoquent</a> la récente percée sur la cryptographie à base de réseaux et la jeunesse relative des schémas qui ne reposent pas sur le hachage.</p>
+
+<figure class="schema bars" style="--max: 7856" aria-labelledby="size-caption">
+  <figcaption id="size-caption">Taille d’une signature, en octets</figcaption>
+  <dl>
+    <div style="--v: 64"><dt>Schnorr sur secp256k1, en usage</dt><dd>64</dd></div>
+    <div style="--v: 548"><dt>SHRINCS avec état</dt><dd>548</dd></div>
+    <div style="--v: 5777"><dt>SHRINCS sans état, au plus</dt><dd>5 777</dd></div>
+    <div style="--v: 7856"><dt>SLH‑DSA‑SHA2‑128s</dt><dd>7 856</dd></div>
+  </dl>
+  <p class="note">Chaque octet de signature s’ajoute au poids de la transaction, donc à ses frais. La version avec état impose au portefeuille de ne jamais réutiliser un état, d’où l’option hybride avec P‑521.</p>
+</figure>
+<p class="origin">Source principale : <a class="ext" href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1">Design for a Bitcoin cryptography upgrade</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-ecdlp" popover role="group" aria-labelledby="ctx-ecdlp-t">
+  <p class="ctx-title" id="ctx-ecdlp-t">ECDLP</p>
+  <p>Logarithme discret sur courbe elliptique : retrouver <var>k</var> à partir du point <var>k</var>·<var>G</var>. La sécurité d’ECDSA, d’EdDSA et de Schnorr repose sur la difficulté de ce problème.</p>
+  <button type="button" class="close" popovertarget="ctx-ecdlp" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-p2mr" popover role="group" aria-labelledby="ctx-p2mr-t">
+  <p class="ctx-title" id="ctx-p2mr-t">P2MR</p>
+  <p><i lang="en">Pay to Merkle Root</i> : une sortie qui engage la racine d’un arbre de scripts, comme Taproot, mais sans chemin de dépense par clé secp256k1. Taproot impose une clé secp256k1, d’où ce nouveau type.</p>
+  <button type="button" class="close" popovertarget="ctx-p2mr" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-tripwire" popover role="group" aria-labelledby="ctx-tripwire-t">
+  <p class="ctx-title" id="ctx-tripwire-t">Tripwire</p>
+  <p>Mécanisme qui inscrit dans le consensus la désactivation prévue des feuilles P‑521. Il ne sécurise rien en soi : seul quelqu’un capable de casser l’ECDLP, et prêt à le montrer, peut le déclencher. Il rend explicite que ces feuilles seront désactivées en cas de rupture.</p>
+  <button type="button" class="close" popovertarget="ctx-tripwire" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-shrincs" popover role="group" aria-labelledby="ctx-shrincs-t">
+  <p class="ctx-title" id="ctx-shrincs-t">SHRINCS</p>
+  <p>Schéma de signature fondé uniquement sur SHA‑256. Sa signature et sa vérification correspondent aux algorithmes de FIPS 205, ce qui permet de signer avec des HSM post-quantiques. Un signataire qui gère un état obtient des signatures bien plus petites.</p>
+  <button type="button" class="close" popovertarget="ctx-shrincs" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-p521-pq" popover role="group" aria-labelledby="ctx-p521-pq-t">
+  <p class="ctx-title" id="ctx-p521-pq-t">P‑521 n’est pas post-quantique</p>
+  <p>P‑521 reste une courbe elliptique : l’algorithme de Shor la casserait comme secp256k1. Elle apporte une marge face à la cryptanalyse classique, pas face à un ordinateur quantique.</p>
+  <button type="button" class="close" popovertarget="ctx-p521-pq" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <span></span>
+    <a rel="next" href="../../notes/bn254/"><span>Plus ancienne</span> BN254 doit être considérée comme non sûre</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

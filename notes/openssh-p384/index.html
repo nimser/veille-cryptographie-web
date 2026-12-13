@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</title>
+  <meta name="description" content="ssh-keygen génère du P‑384 par défaut dans la branche de développement. Une clé hybride post-quantique existe depuis OpenSSH 10.6.">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../notes/openssh-p384/" aria-current="true">Toutes</a></li>
+      <li><a href="../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-bitcoin-shrincs-p521"><a href="../../notes/bitcoin-shrincs-p521/"><time datetime="2026-12-07">7 déc.</time> <span class="toc-title" style="--vt: t-bitcoin-shrincs-p521">Bitcoin : un type de sortie avec SHRINCS et P‑521</span></a></li>
+      <li style="--item: i-bn254"><a href="../../notes/bn254/"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
+      <li style="--item: i-declaration-anthropic-openai"><a href="../../notes/declaration-anthropic-openai/"><time datetime="2026-12-05">5 déc.</time> <span class="toc-title" style="--vt: t-declaration-anthropic-openai">Deux laboratoires d’IA signalent des faiblesses cryptographiques</span></a></li>
+      <li style="--item: i-chrome-p256"><a href="../../notes/chrome-p256/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-chrome-p256">Chrome cesse de faire confiance aux autorités P‑256 le 15 mars 2027</span></a></li>
+      <li style="--item: i-lets-encrypt-mtc"><a href="../../notes/lets-encrypt-mtc/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-lets-encrypt-mtc">Let’s Encrypt accélère ses certificats post-quantiques</span></a></li>
+      <li style="--item: i-openssh-p384"><a href="../../notes/openssh-p384/" aria-current="page"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-openssh-p384">OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</span></a></li>
+      <li style="--item: i-nist-calendrier"><a href="../../notes/nist-calendrier/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-nist-calendrier">Le NIST annonce un calendrier de retrait plus agressif</span></a></li>
+      <li style="--item: i-cloudflare-2027"><a href="../../notes/cloudflare-2027/"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-cloudflare-2027">Cloudflare avance sa migration complète de 2029 à 2027</span></a></li>
+      <li style="--item: i-pqai-keccak"><a href="../../notes/pqai-keccak/"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-03">3 déc.</time> · OpenSSH</p>
+      <h1 style="--vt: t-openssh-p384">OpenSSH remplace Ed25519 par ECDSA P‑384 comme clé par défaut</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr">Le <a class="ext" href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">commit du 3 décembre</a> fait générer par défaut à <code>ssh-keygen</code> une clé ECDSA P‑384 au lieu d’Ed25519. Le changement n’est dans aucune version publiée au moment du commit.</p>
+
+<figure class="schema steps" aria-labelledby="ssh-caption">
+  <figcaption id="ssh-caption">Les trois opérations cryptographiques d’une connexion SSH</figcaption>
+  <ol>
+    <li class="urgent">
+      <p><strong>Échange de clés.</strong> Client et serveur établissent le secret de session.</p>
+      <p>Par défaut : <code>mlkem768x25519-sha256</code>, <button type="button" class="ctx" popovertarget="ctx-hybride">hybride</button>, depuis OpenSSH 10.0.</p>
+      <p class="if-broken">S’il tombe : les sessions enregistrées avant deviennent lisibles. C’est le <button type="button" class="ctx" popovertarget="ctx-hndl">stockage pour déchiffrement ultérieur</button>.</p>
+    </li>
+    <li>
+      <p><strong>Authentification du serveur.</strong> Le serveur signe avec sa clé d’hôte.</p>
+      <p>Clés dans <code>/etc/ssh/ssh_host_*_key</code>.</p>
+      <p class="if-broken">Si elle tombe : un attaquant peut se faire passer pour le serveur à partir de ce moment.</p>
+    </li>
+    <li>
+      <p><strong>Authentification du client.</strong> Le client signe avec sa clé utilisateur.</p>
+      <p>Clés dans <code>~/.ssh/id_*</code>, celles que génère <code>ssh-keygen</code>.</p>
+      <p class="if-broken">Si elle tombe : un attaquant peut se connecter à votre place à partir de ce moment.</p>
+    </li>
+  </ol>
+</figure>
+<p>Le commit ne touche que les clés des étapes 2 et 3. L’étape 1 est déjà post-quantique si les deux côtés sont à jour.</p>
+
+<h2>Les clés post-quantiques</h2>
+<p>OpenSSH 10.6, publié le 6 octobre, <a class="ext" href="https://www.openssh.org/releasenotes.html#:~:text=enable%20hybrid%20post%2Dquantum%20ssh%2Dmldsa44%2Ded25519%20signature">active la signature hybride</a> <code>ssh-mldsa44-ed25519</code>, qui combine ML‑DSA‑44 et Ed25519. Les clés générées avec la version expérimentale d’OpenSSH 10.4 sont à régénérer.</p>
+<table>
+  <caption>Quelle clé utilisateur générer</caption>
+  <thead><tr><th scope="col">Serveurs visés</th><th scope="col">Commande</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Tous en OpenSSH 10.6 ou plus</th><td><code>ssh-keygen -t mldsa44-ed25519</code></td></tr>
+    <tr><th scope="row">Certains plus anciens</th><td><code>ssh-keygen -t ecdsa -b 384</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Vérifier une connexion</h2>
+<pre><code>ssh -v serveur 2&gt;&amp;1 | grep -E 'kex: (host key )?algorithm'</code></pre>
+<p>Contre GitHub, depuis un client OpenSSH 9.6 :</p>
+<pre><code>debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com
+debug1: kex: host key algorithm: ssh-ed25519</code></pre>
+<p>La première ligne donne l’échange de clés, ici hybride. La seconde donne la clé d’hôte, ici classique.</p>
+<ul>
+  <li>Depuis OpenSSH 10.1, le client <a class="ext" href="https://www.openssh.org/pq.html#:~:text=OpenSSH%2010.1%20will%20warn">affiche un avertissement</a> quand l’échange de clés n’est pas post-quantique.</li>
+  <li>Depuis OpenSSH 10.6, le serveur le journalise aussi, avec l’option <code>WarnWeakCrypto</code> activée par défaut.</li>
+  <li>Côté serveur, vérifier que <code>KexAlgorithms</code> ne retire pas <code>mlkem768x25519-sha256</code> ni <code>sntrup761x25519-sha512</code>.</li>
+</ul>
+<p class="origin">Source principale : <a class="ext" href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">Commit 5b63da2 sur openssh-portable</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-hybride" popover role="group" aria-labelledby="ctx-hybride-t">
+  <p class="ctx-title" id="ctx-hybride-t">Échange de clés hybride</p>
+  <p>Combine un échange classique (X25519 ou ECDH) et un KEM post-quantique (ML‑KEM). Le secret de session dérive des deux : il reste sûr tant que l’un des deux mécanismes tient.</p>
+  <button type="button" class="close" popovertarget="ctx-hybride" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-hndl" popover role="group" aria-labelledby="ctx-hndl-t">
+  <p class="ctx-title" id="ctx-hndl-t">Stocker maintenant, déchiffrer plus tard</p>
+  <p>Un attaquant enregistre aujourd’hui du trafic chiffré et le déchiffre le jour où il sait casser l’échange de clés. L’authentification n’a pas ce problème : la casser plus tard ne révèle pas les échanges passés.</p>
+  <button type="button" class="close" popovertarget="ctx-hndl" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <a rel="prev" href="../../notes/lets-encrypt-mtc/"><span>Plus récente</span> Let’s Encrypt accélère ses certificats post-quantiques</a>
+    <a rel="next" href="../../notes/nist-calendrier/"><span>Plus ancienne</span> Le NIST annonce un calendrier de retrait plus agressif</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>

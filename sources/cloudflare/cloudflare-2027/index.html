@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudflare avance sa migration complète de 2029 à 2027</title>
+  <meta name="description" content="Le chiffrement est déjà post-quantique côté visiteurs. L’effort porte maintenant sur l’authentification : certificats, jetons et SSH.">
+  <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
+  <link rel="canonical" href="../../../notes/cloudflare-2027/">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../../base.css">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../../sources/cloudflare/">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../../notes/cloudflare-2027/">Toutes</a></li>
+      <li><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../../sources/cloudflare/cloudflare-2027/" aria-current="true">Cloudflare</a></li>
+      <li><a href="../../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../../sources/ethereum-foundation/bn254/">Ethereum Foundation</a></li>
+      <li><a href="../../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes · Cloudflare</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-cloudflare-2027"><a href="../../../sources/cloudflare/cloudflare-2027/" aria-current="page"><time datetime="2026-12-03">3 déc.</time> <span class="toc-title" style="--vt: t-cloudflare-2027">Cloudflare avance sa migration complète de 2029 à 2027</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-03">3 déc.</time> · Cloudflare</p>
+      <h1 style="--vt: t-cloudflare-2027">Cloudflare avance sa migration complète de 2029 à 2027</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr">Cloudflare <a class="ext" href="https://blog.cloudflare.com/project-quantum-leap/#:~:text=We%20are%20accelerating%20that%20plan%20to%20complete%20the%20work%20next%20year%2C%202027">ramène à 2027</a> la fin de sa migration post-quantique et donne la priorité à l’authentification.</p>
+
+<h2>Pourquoi l’authentification passe devant</h2>
+<p>Le chiffrement a été migré en premier à cause du <button type="button" class="ctx" popovertarget="ctx-hndl">stockage pour déchiffrement ultérieur</button>. Casser l’authentification plus tard ne révèle rien du passé, elle pouvait donc attendre. <a class="ext" href="https://blog.cloudflare.com/project-quantum-leap/#:~:text=AI%2Daccelerated%20research%20changed%20that">Selon Cloudflare</a>, la recherche accélérée par l’IA a changé ce calcul. Remplacer l’authentification de tous les systèmes d’Internet peut prendre des années.</p>
+
+<figure class="schema segments" aria-labelledby="seg-caption">
+  <figcaption id="seg-caption">Un site derrière Cloudflare</figcaption>
+  <ol>
+    <li class="end">Navigateur</li>
+    <li class="hop">Échange post-quantique par défaut depuis 2022</li>
+    <li class="end">Cloudflare</li>
+    <li class="hop todo">À vérifier : échange post-quantique si l’origine le gère, sinon Cloudflare Tunnel</li>
+    <li class="end">Votre serveur</li>
+  </ol>
+  <p class="note">Côté navigateur, les certificats restent classiques jusqu’aux premiers <button type="button" class="ctx" popovertarget="ctx-mtc">certificats MTC</button> de Cloudflare, prévus début 2027. Vers l’origine, Cloudflare <a class="ext" href="https://blog.cloudflare.com/project-quantum-leap/#:~:text=post%2Dquantum%20authentication%20with%20private%20CA">accepte déjà</a> une authentification post-quantique avec une autorité privée.</p>
+</figure>
+<p>Le tableau de bord Cloudflare indique la part du trafic de chaque domaine chiffrée en post-quantique. Sur l’ensemble du réseau, <a class="ext" href="https://radar.cloudflare.com/post-quantum">73 % des connexions de navigateurs</a> le sont.</p>
+
+<figure class="schema timeline" aria-labelledby="cf-caption">
+  <figcaption id="cf-caption">Calendrier annoncé, échéance de chaque étape</figcaption>
+  <ol>
+    <li><strong>Fin 2026</strong> Composants internes, dont l’autorité de certification interne, compatibles post-quantique</li>
+    <li><strong>T1 2027</strong> Émission de certificats MTC pour la WebPKI</li>
+    <li><strong>T2 2027</strong> Jetons JWT, TLS et SSH post-quantiques sur les interfaces internes et clientes</li>
+    <li><strong>Fin 2027</strong> Tous les produits et l’infrastructure. Les fournisseurs critiques devront suivre.</li>
+  </ol>
+</figure>
+<p class="origin">Source principale : <a class="ext" href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare will be fully post-quantum in 2027</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-hndl" popover role="group" aria-labelledby="ctx-hndl-t">
+  <p class="ctx-title" id="ctx-hndl-t">Stocker maintenant, déchiffrer plus tard</p>
+  <p>Un attaquant enregistre aujourd’hui du trafic chiffré et le déchiffre le jour où il sait casser l’échange de clés. L’authentification n’a pas ce problème : la casser plus tard ne révèle pas les échanges passés.</p>
+  <button type="button" class="close" popovertarget="ctx-hndl" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-mtc" popover role="group" aria-labelledby="ctx-mtc-t">
+  <p class="ctx-title" id="ctx-mtc-t">Merkle Tree Certificates</p>
+  <p>L’autorité inscrit les certificats dans un arbre de Merkle et signe périodiquement des sous-arbres de référence. Un certificat relatif à l’un d’eux porte une preuve d’inclusion au lieu d’une signature, ce qui compense la taille des signatures post-quantiques.</p>
+  <button type="button" class="close" popovertarget="ctx-mtc" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <span></span>
+  </nav>
+</main>
+</div>
+</body>
+</html>

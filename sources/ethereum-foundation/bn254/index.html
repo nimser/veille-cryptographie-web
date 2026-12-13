@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BN254 doit être considérée comme non sûre</title>
+  <meta name="description" content="La courbe des preuves SNARK sur Ethereum ne résiste plus à un attaquant classique. Ethereum L1 et les portefeuilles ordinaires ne sont pas touchés.">
+  <!-- La note existe aussi sous chaque filtre : canonical désigne sa version de référence. -->
+  <link rel="canonical" href="../../../notes/bn254/">
+  <!-- base.css : typographie, composants et schémas. style.css : mise en page et transitions entre pages. -->
+  <link rel="stylesheet" href="../../../base.css">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<!-- Lien d’évitement : premier arrêt de la touche Tab, il mène au contenu sans traverser le menu. -->
+<a class="skip-link" href="#note">Aller à la note</a>
+<div class="layout">
+<header class="site">
+  <p class="eyebrow">Veille · Décembre 2026</p>
+  <p class="site-title"><a href="../../../sources/ethereum-foundation/">Courbes elliptiques : <span>découvertes et migrations</span></a></p>
+</header>
+<div class="menu">
+  <!-- Filtres : de simples liens, le filtre choisi reste dans l’URL. aria-current marque le filtre actif. -->
+  <nav class="filtres" aria-label="Filtrer par source">
+    <ul>
+      <li><a href="../../../notes/bn254/">Toutes</a></li>
+      <li><a href="../../../sources/anthropic-et-openai/declaration-anthropic-openai/">Anthropic et OpenAI</a></li>
+      <li><a href="../../../sources/chrome-security/chrome-p256/">Chrome Security</a></li>
+      <li><a href="../../../sources/cloudflare/cloudflare-2027/">Cloudflare</a></li>
+      <li><a href="../../../sources/delving-bitcoin/bitcoin-shrincs-p521/">Delving Bitcoin</a></li>
+      <li><a href="../../../sources/ethereum-foundation/bn254/" aria-current="true">Ethereum Foundation</a></li>
+      <li><a href="../../../sources/lets-encrypt/lets-encrypt-mtc/">Let’s Encrypt</a></li>
+      <li><a href="../../../sources/nist/nist-calendrier/">NIST</a></li>
+      <li><a href="../../../sources/openssh/openssh-p384/">OpenSSH</a></li>
+    </ul>
+  </nav>
+  <nav class="toc" aria-labelledby="toc-titre">
+    <h2 id="toc-titre">Notes · Ethereum Foundation</h2>
+    <!-- style="--item: …" et style="--vt: …" donnent à chaque élément un nom unique pour les View Transitions (style.css). -->
+    <ol>
+      <li style="--item: i-bn254"><a href="../../../sources/ethereum-foundation/bn254/" aria-current="page"><time datetime="2026-12-06">6 déc.</time> <span class="toc-title" style="--vt: t-bn254">BN254 doit être considérée comme non sûre</span></a></li>
+      <li style="--item: i-pqai-keccak"><a href="../../../sources/ethereum-foundation/pqai-keccak/"><time datetime="2026-11-24">24 nov.</time> <span class="toc-title" style="--vt: t-pqai-keccak">PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</span></a></li>
+    </ol>
+  </nav>
+  </div>
+<!-- tabindex="-1" : main reçoit le focus du lien d’évitement sans entrer dans l’ordre de tabulation. -->
+<main id="note" tabindex="-1">
+  <article>
+    <header class="note-head">
+      <p class="meta"><time datetime="2026-12-06">6 déc.</time> · Ethereum Foundation</p>
+      <h1 style="--vt: t-bn254">BN254 doit être considérée comme non sûre</h1>
+    </header>
+    <div class="note-body">
+<!-- Les liens qui finissent par #:~:text=… font défiler la source jusqu’au passage cité et le surlignent. -->
+
+<p class="tldr"><a class="ext" href="https://blog.ethereum.org/2026/12/06/bn254-security-warning#:~:text=BN254%20should%20now%20be%20treated%20as%20insecure">BN254 doit désormais être traitée comme non sûre</a>, y compris face à un <button type="button" class="ctx" popovertarget="ctx-classique">attaquant classique</button>.</p>
+
+<figure class="schema bars" style="--max: 128" aria-labelledby="bn-caption">
+  <figcaption id="bn-caption">Bits de sécurité de BN254</figcaption>
+  <dl>
+    <div style="--v: 128"><dt>Niveau annoncé à l’adoption</dt><dd>128</dd></div>
+    <div style="--v: 100"><dt>Estimation après <button type="button" class="ctx" popovertarget="ctx-extnfs">exTNFS</button></dt><dd>≈ 100</dd></div>
+    <div><dt>Avis du 6 décembre 2026</dt><dd class="unknown">non sûre, aucun chiffre publié</dd></div>
+  </dl>
+  <p class="note">Perdre 28 bits divise le travail de l’attaquant par 2<sup>28</sup>, environ 270 millions. L’estimation de 100 bits vient du <a class="ext" href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-pairing-friendly-curves/">projet de l’IRTF sur les courbes à couplage</a>.</p>
+</figure>
+
+<h2>Qui est concerné</h2>
+<ul>
+  <li>Tornado Cash, RAILGUN et Privacy Pools.</li>
+  <li>Les rollups, ponts et applications qui vérifient des preuves BN254, sur n’importe quelle chaîne.</li>
+</ul>
+<p><a class="ext" href="https://blog.ethereum.org/2026/12/06/bn254-security-warning#:~:text=Ethereum%20L1%20is%20not%20at%20risk">Ethereum L1 n’est pas menacé</a>. Les ETH et jetons des portefeuilles ordinaires ne demandent aucune action.</p>
+
+<h2>Votre code vérifie-t-il des preuves BN254 ?</h2>
+<p>Un vérificateur Groth16 ou PLONK sur BN254 appelle le précompilé de couplage à l’adresse <code>0x08</code> (<a class="ext" href="https://eips.ethereum.org/EIPS/eip-197">EIP‑197</a>). Les vérificateurs Solidity générés par snarkjs ou gnark ciblent cette courbe. Si votre contrat en contient un, l’avis demande de <a class="ext" href="https://blog.ethereum.org/2026/12/06/bn254-security-warning#:~:text=re%2Dexamine%20their%20defence%20in%20depth">réexaminer la défense en profondeur</a>.</p>
+
+<h2>Ce que l’avis demande aux utilisateurs</h2>
+<ul>
+  <li>Tornado Cash : retirer ses fonds dans les semaines qui viennent, sans précipitation. Un retrait par dépôt, vers un portefeuille qu’on contrôle.</li>
+  <li>Ne jamais partager sa note de dépôt et se méfier des faux services de récupération.</li>
+</ul>
+
+<h2>Pourquoi BN254 est partout</h2>
+<p>Ethereum expose les opérations de BN254 par des contrats <button type="button" class="ctx" popovertarget="ctx-precompile">précompilés</button>. Ils rendent bon marché la vérification de <button type="button" class="ctx" popovertarget="ctx-snark">preuves SNARK</button> dans un contrat, d’où la dépendance de tant de systèmes à cette courbe.</p>
+<p class="origin">Source principale : <a class="ext" href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">A security warning about the BN254 curve</a></p>
+<!-- Définitions en popover natif : un bouton popovertarget="ctx-…" ouvre le div qui porte cet id. autofocus place le focus sur « Fermer ». -->
+<div id="ctx-classique" popover role="group" aria-labelledby="ctx-classique-t">
+  <p class="ctx-title" id="ctx-classique-t">Attaquant classique</p>
+  <p>Un attaquant qui dispose d’ordinateurs ordinaires, par opposition à un ordinateur quantique. L’avertissement ne dépend donc d’aucun calendrier quantique.</p>
+  <button type="button" class="close" popovertarget="ctx-classique" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-extnfs" popover role="group" aria-labelledby="ctx-extnfs-t">
+  <p class="ctx-title" id="ctx-extnfs-t">exTNFS</p>
+  <p>Variante du crible algébrique publiée par Kim et Barbulescu en 2016. Elle résout plus vite le logarithme discret dans le corps fini où aboutissent les couplages, ce qui abaisse la sécurité de toutes les courbes de la famille BN.</p>
+  <button type="button" class="close" popovertarget="ctx-extnfs" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-precompile" popover role="group" aria-labelledby="ctx-precompile-t">
+  <p class="ctx-title" id="ctx-precompile-t">Contrats précompilés</p>
+  <p>Fonctions natives des clients Ethereum appelables comme des contrats, à coût fixe. L’addition, la multiplication et le couplage sur BN254 sont disponibles depuis 2017 aux adresses <code>0x06</code>, <code>0x07</code> et <code>0x08</code> (EIP‑196 et EIP‑197).</p>
+  <button type="button" class="close" popovertarget="ctx-precompile" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+<div id="ctx-snark" popover role="group" aria-labelledby="ctx-snark-t">
+  <p class="ctx-title" id="ctx-snark-t">SNARK</p>
+  <p>Preuve courte qu’un calcul a été effectué correctement, vérifiable bien plus vite que le calcul lui-même. Les mixeurs comme Tornado Cash s’en servent pour prouver un dépôt sans dire lequel.</p>
+  <button type="button" class="close" popovertarget="ctx-snark" popovertargetaction="hide" autofocus>Fermer</button>
+</div>
+    </div>
+  </article>
+  <!-- rel="prev" et rel="next" indiquent au navigateur l’ordre des notes. -->
+  <nav class="pager" aria-label="Notes voisines">
+    <span></span>
+    <a rel="next" href="../../../sources/ethereum-foundation/pqai-keccak/"><span>Plus ancienne</span> PQAI : Ethereum choisit Keccak‑256 pour ses signatures par hachage</a>
+  </nav>
+</main>
+</div>
+</body>
+</html>
