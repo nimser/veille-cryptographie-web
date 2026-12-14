@@ -38,9 +38,12 @@
 
 /* Pseudo-éléments créés pendant la transition : group déplace l’élément, old et new sont ses deux captures. */
 ::view-transition-group(*) {
-  animation-duration: 0.5s;
+  animation-duration: 200ms;
   animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
+::view-transition-old(*),
+::view-transition-new(*) { animation-duration: 150ms; }
 
 /* *.titre vise tous les noms de la classe titre (view-transition-class). */
 ::view-transition-old(*.titre),
@@ -49,10 +52,10 @@
   object-fit: fill;
 }
 
-::view-transition-old(corps) { animation: 0.15s ease-in both effacement; }
-::view-transition-new(corps) { animation: 0.4s 0.2s ease-out both apparition; }
-::view-transition-old(chapeau) { animation: 0.2s ease-in both effacement; }
-::view-transition-new(chapeau) { animation: 0.3s 0.25s ease-out both apparition; }
+::view-transition-old(corps),
+::view-transition-old(chapeau) { animation: 150ms ease-in both effacement; }
+::view-transition-new(corps),
+::view-transition-new(chapeau) { animation: 150ms ease-out both apparition; }
 
 @keyframes effacement { to { opacity: 0; } }
 @keyframes apparition { from { opacity: 0; translate: 0 1rem; } }
