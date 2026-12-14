@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 /* Mise en page et transitions : le menu est centré à l’accueil et glisse en colonne latérale quand une note s’ouvre. */
 
 :root { --menu: 21rem; }
